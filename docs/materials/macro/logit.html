@@ -872,7 +872,7 @@ Number of Fisher Scoring iterations: 4</code></pre>
 Type: invlink(link)</code></pre>
 </div>
 </div>
-<p>　<code>datagrid()</code>内で変数を特定の値で指定しない場合、その変数は自動的に<strong>中央値</strong>が代入される。たとえば、<code>Knowledge</code>が1〜5の場合の投票参加確率の予測値を計算してみよう。その他の変数はすべて中央値に固定する。計算結果は<code>fit1_pred</code>に格納する。</p>
+<p>　<code>datagrid()</code>内で変数を特定の値で指定しない場合、その変数は自動的に<strong>中央値</strong>が代入される。たとえば、<code>Knowledge</code>が1〜5の場合の投票参加確率の予測値を計算してみよう。その他の変数はすべて既定値（平均値の四捨五入）に固定する。計算結果は<code>fit1_pred</code>に格納する。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-with-filename">
 <div class="code-with-filename-file">
@@ -903,18 +903,18 @@ Type: invlink(link)</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-label="1"></a><span class="fu">print</span>(fit1_pred, <span class="at">style =</span> <span class="st">"data.frame"</span>)</span></code></pre></div><button title="コピーする" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  rowid  estimate      p.value     s.value  conf.low conf.high Age Educ Female Ideology Voted
-1     1 0.3505729 5.493170e-06  17.4739296 0.2926834 0.4132232  51    3      0        5     1
-2     2 0.4940952 8.153361e-01   0.2945332 0.4447655 0.5435403  51    3      0        5     1
-3     3 0.6385974 5.850260e-14  43.9584926 0.6036597 0.6721280  51    3      0        5     1
-4     4 0.7617292 2.462516e-61 201.3374805 0.7358158 0.7858405  51    3      0        5     1
-5     5 0.8525930 1.781250e-87 288.1748544 0.8294280 0.8730933  51    3      0        5     1
-  Knowledge  df
-1         1 Inf
-2         2 Inf
-3         3 Inf
-4         4 Inf
-5         5 Inf</code></pre>
+<pre><code>  rowid  estimate      p.value     s.value  conf.low conf.high Knowledge  df Age Educ Female
+1     1 0.3505729 5.493173e-06  17.4739289 0.2926834 0.4132232         1 Inf  51    3      0
+2     2 0.4940952 8.153361e-01   0.2945332 0.4447655 0.5435403         2 Inf  51    3      0
+3     3 0.6385974 5.850266e-14  43.9584910 0.6036597 0.6721280         3 Inf  51    3      0
+4     4 0.7617292 2.462515e-61 201.3374813 0.7358158 0.7858405         4 Inf  51    3      0
+5     5 0.8525930 1.781243e-87 288.1748596 0.8294280 0.8730933         5 Inf  51    3      0
+  Ideology
+1        5
+2        5
+3        5
+4        5
+5        5</code></pre>
 </div>
 </div>
 <p>　<code>Estimate</code>の本当の列名は<code>estimate</code>、<code>2.5%</code>と<code>97.5%</code>の本当の列名は<code>conf.low</code>、<code>conf.high</code>であることが分かる。今回はここまで知らなくても良いかも知れないが、第13回（推定結果の可視化）では、この点を理解しないと絶対に作図できないため注意しておこう。</p>
@@ -1022,31 +1022,29 @@ Type: invlink(link)</code></pre>
 <span id="cb31-3"><a href="#cb31-3" aria-label="3"></a>             <span class="at">statistic =</span> <span class="st">"({p.value})"</span>)</span></code></pre></div><button title="コピーする" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell-output-display">
-<!-- preamble start -->
-
-    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_4tla1murvmbcmvr3pl27 = TinyTable.createTableFunctions("tinytable_4tla1murvmbcmvr3pl27");
+      const tableFns_xg6q2llp4sph8n8hm5v8 = TinyTable.createTableFunctions("tinytable_xg6q2llp4sph8n8hm5v8");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '20', j: 2 }, { i: '20', j: 3 } ], css_id: 'tinytable_css_j7wxuxgx0baagmbwzvkf',}, 
-          { positions: [ { i: '12', j: 2 }, { i: '12', j: 3 } ], css_id: 'tinytable_css_3vy9xlw6p0a0xouo3q0z',}, 
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 }, { i: '13', j: 2 }, { i: '14', j: 2 }, { i: '15', j: 2 }, { i: '16', j: 2 }, { i: '17', j: 2 }, { i: '18', j: 2 }, { i: '19', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '10', j: 3 }, { i: '11', j: 3 }, { i: '13', j: 3 }, { i: '14', j: 3 }, { i: '15', j: 3 }, { i: '16', j: 3 }, { i: '17', j: 3 }, { i: '18', j: 3 }, { i: '19', j: 3 } ], css_id: 'tinytable_css_4p57ls66nex91f5pzjul',}, 
-          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 } ], css_id: 'tinytable_css_v3a73gwbgu2bdgspvumt',}, 
-          { positions: [ { i: '20', j: 1 } ], css_id: 'tinytable_css_28uxickmzpxopu2g3dtd',}, 
-          { positions: [ { i: '12', j: 1 } ], css_id: 'tinytable_css_62pezkf31c20n37a0rq3',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 }, { i: '13', j: 1 }, { i: '14', j: 1 }, { i: '15', j: 1 }, { i: '16', j: 1 }, { i: '17', j: 1 }, { i: '18', j: 1 }, { i: '19', j: 1 } ], css_id: 'tinytable_css_0koxkncx4hlrnrvncd9w',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_dts3qop2fm6xt3ntvojo',}, 
+          { positions: [ { i: '20', j: 2 }, { i: '20', j: 3 } ], css_id: 'tinytable_css_dzz9rhmshtm9dj745rzh',}, 
+          { positions: [ { i: '12', j: 2 }, { i: '12', j: 3 } ], css_id: 'tinytable_css_o7wdta6lp0qrtn64el6s',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 }, { i: '13', j: 2 }, { i: '14', j: 2 }, { i: '15', j: 2 }, { i: '16', j: 2 }, { i: '17', j: 2 }, { i: '18', j: 2 }, { i: '19', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '10', j: 3 }, { i: '11', j: 3 }, { i: '13', j: 3 }, { i: '14', j: 3 }, { i: '15', j: 3 }, { i: '16', j: 3 }, { i: '17', j: 3 }, { i: '18', j: 3 }, { i: '19', j: 3 } ], css_id: 'tinytable_css_4qvfbueugaxweb6pmsj8',}, 
+          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 } ], css_id: 'tinytable_css_msqraecejzd9j3o1q1iy',}, 
+          { positions: [ { i: '20', j: 1 } ], css_id: 'tinytable_css_1ixj4fezg1vcr9uhel4r',}, 
+          { positions: [ { i: '12', j: 1 } ], css_id: 'tinytable_css_kkcalh39bp87zj22v3e6',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 }, { i: '13', j: 1 }, { i: '14', j: 1 }, { i: '15', j: 1 }, { i: '16', j: 1 }, { i: '17', j: 1 }, { i: '18', j: 1 }, { i: '19', j: 1 } ], css_id: 'tinytable_css_15xpbvoq26b328qiaskh',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_3xtkmhumyyqohz1biimw',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_4tla1murvmbcmvr3pl27.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_xg6q2llp4sph8n8hm5v8.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -1055,17 +1053,17 @@ Type: invlink(link)</code></pre>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
     /* tinytable css entries after */
-    #tinytable_4tla1murvmbcmvr3pl27 td.tinytable_css_j7wxuxgx0baagmbwzvkf, #tinytable_4tla1murvmbcmvr3pl27 th.tinytable_css_j7wxuxgx0baagmbwzvkf {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_4tla1murvmbcmvr3pl27 td.tinytable_css_3vy9xlw6p0a0xouo3q0z, #tinytable_4tla1murvmbcmvr3pl27 th.tinytable_css_3vy9xlw6p0a0xouo3q0z {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_4tla1murvmbcmvr3pl27 td.tinytable_css_4p57ls66nex91f5pzjul, #tinytable_4tla1murvmbcmvr3pl27 th.tinytable_css_4p57ls66nex91f5pzjul { text-align: center }
-    #tinytable_4tla1murvmbcmvr3pl27 td.tinytable_css_v3a73gwbgu2bdgspvumt, #tinytable_4tla1murvmbcmvr3pl27 th.tinytable_css_v3a73gwbgu2bdgspvumt {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_4tla1murvmbcmvr3pl27 td.tinytable_css_28uxickmzpxopu2g3dtd, #tinytable_4tla1murvmbcmvr3pl27 th.tinytable_css_28uxickmzpxopu2g3dtd {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_4tla1murvmbcmvr3pl27 td.tinytable_css_62pezkf31c20n37a0rq3, #tinytable_4tla1murvmbcmvr3pl27 th.tinytable_css_62pezkf31c20n37a0rq3 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_4tla1murvmbcmvr3pl27 td.tinytable_css_0koxkncx4hlrnrvncd9w, #tinytable_4tla1murvmbcmvr3pl27 th.tinytable_css_0koxkncx4hlrnrvncd9w { text-align: left }
-    #tinytable_4tla1murvmbcmvr3pl27 td.tinytable_css_dts3qop2fm6xt3ntvojo, #tinytable_4tla1murvmbcmvr3pl27 th.tinytable_css_dts3qop2fm6xt3ntvojo {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_xg6q2llp4sph8n8hm5v8 td.tinytable_css_dzz9rhmshtm9dj745rzh, #tinytable_xg6q2llp4sph8n8hm5v8 th.tinytable_css_dzz9rhmshtm9dj745rzh {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_xg6q2llp4sph8n8hm5v8 td.tinytable_css_o7wdta6lp0qrtn64el6s, #tinytable_xg6q2llp4sph8n8hm5v8 th.tinytable_css_o7wdta6lp0qrtn64el6s {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_xg6q2llp4sph8n8hm5v8 td.tinytable_css_4qvfbueugaxweb6pmsj8, #tinytable_xg6q2llp4sph8n8hm5v8 th.tinytable_css_4qvfbueugaxweb6pmsj8 { text-align: center }
+    #tinytable_xg6q2llp4sph8n8hm5v8 td.tinytable_css_msqraecejzd9j3o1q1iy, #tinytable_xg6q2llp4sph8n8hm5v8 th.tinytable_css_msqraecejzd9j3o1q1iy {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_xg6q2llp4sph8n8hm5v8 td.tinytable_css_1ixj4fezg1vcr9uhel4r, #tinytable_xg6q2llp4sph8n8hm5v8 th.tinytable_css_1ixj4fezg1vcr9uhel4r {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_xg6q2llp4sph8n8hm5v8 td.tinytable_css_kkcalh39bp87zj22v3e6, #tinytable_xg6q2llp4sph8n8hm5v8 th.tinytable_css_kkcalh39bp87zj22v3e6 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_xg6q2llp4sph8n8hm5v8 td.tinytable_css_15xpbvoq26b328qiaskh, #tinytable_xg6q2llp4sph8n8hm5v8 th.tinytable_css_15xpbvoq26b328qiaskh { text-align: left }
+    #tinytable_xg6q2llp4sph8n8hm5v8 td.tinytable_css_3xtkmhumyyqohz1biimw, #tinytable_xg6q2llp4sph8n8hm5v8 th.tinytable_css_3xtkmhumyyqohz1biimw {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_4tla1murvmbcmvr3pl27" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable" id="tinytable_xg6q2llp4sph8n8hm5v8" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
         <thead>
               <tr>
@@ -1182,7 +1180,7 @@ Type: invlink(link)</code></pre>
 <!-- hack to avoid NA insertion in last line -->
 </div>
 </div>
-<p>　そもそも異なるモデルを使用しているため、係数が大きく異なるのは仕方ない。重要なのは予測値/予測確率だろう。今回は主観的な政治知識（<code>Knowledge</code>）を1から5まで1単位で動かし、その他の共変量は中央値に固定した上で、投票参加の予測確率を計算してみよう。それぞれ計算結果は<code>lm_pred</code>と<code>lgoit_pred</code>という名のオブジェクトとして作業環境内に格納する。</p>
+<p>　そもそも異なるモデルを使用しているため、係数が大きく異なるのは仕方ない。重要なのは予測値/予測確率だろう。今回は主観的な政治知識（<code>Knowledge</code>）を1から5まで1単位で動かし、その他の共変量は既定値（平均値の四捨五入）に固定した上で、投票参加の予測確率を計算してみよう。それぞれ計算結果は<code>lm_pred</code>と<code>lgoit_pred</code>という名のオブジェクトとして作業環境内に格納する。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-with-filename">
 <div class="code-with-filename-file">
@@ -1239,27 +1237,27 @@ Type: invlink(link)</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                Model rowid  estimate  std.error statistic       p.value     s.value  conf.low
-1            線形回帰     1 0.3762967 0.02586721  14.54725  6.079965e-48 156.8484856 0.3255979
-2            線形回帰     2 0.4949939 0.01934232  25.59123 1.910105e-144 477.4239934 0.4570836
+1            線形回帰     1 0.3762967 0.02586721  14.54725  6.079966e-48 156.8484854 0.3255979
+2            線形回帰     2 0.4949939 0.01934232  25.59123 1.910106e-144 477.4239932 0.4570836
 3            線形回帰     3 0.6136910 0.01409207  43.54867  0.000000e+00         Inf 0.5860710
 4            線形回帰     4 0.7323881 0.01193715  61.35368  0.000000e+00         Inf 0.7089917
 5            線形回帰     5 0.8510852 0.01434757  59.31912  0.000000e+00         Inf 0.8229645
-6  ロジスティック回帰     1 0.3505729         NA        NA  5.493170e-06  17.4739296 0.2926834
+6  ロジスティック回帰     1 0.3505729         NA        NA  5.493173e-06  17.4739289 0.2926834
 7  ロジスティック回帰     2 0.4940952         NA        NA  8.153361e-01   0.2945332 0.4447655
-8  ロジスティック回帰     3 0.6385974         NA        NA  5.850260e-14  43.9584926 0.6036597
-9  ロジスティック回帰     4 0.7617292         NA        NA  2.462516e-61 201.3374805 0.7358158
-10 ロジスティック回帰     5 0.8525930         NA        NA  1.781250e-87 288.1748544 0.8294280
-   conf.high Age Educ Female Ideology Voted Knowledge  df
-1  0.4269955  51    3      0        5     1         1 Inf
-2  0.5329041  51    3      0        5     1         2 Inf
-3  0.6413109  51    3      0        5     1         3 Inf
-4  0.7557845  51    3      0        5     1         4 Inf
-5  0.8792059  51    3      0        5     1         5 Inf
-6  0.4132232  51    3      0        5     1         1 Inf
-7  0.5435403  51    3      0        5     1         2 Inf
-8  0.6721280  51    3      0        5     1         3 Inf
-9  0.7858405  51    3      0        5     1         4 Inf
-10 0.8730933  51    3      0        5     1         5 Inf</code></pre>
+8  ロジスティック回帰     3 0.6385974         NA        NA  5.850266e-14  43.9584910 0.6036597
+9  ロジスティック回帰     4 0.7617292         NA        NA  2.462515e-61 201.3374813 0.7358158
+10 ロジスティック回帰     5 0.8525930         NA        NA  1.781243e-87 288.1748596 0.8294280
+   conf.high Knowledge  df Age Educ Female Ideology
+1  0.4269955         1 Inf  51    3      0        5
+2  0.5329041         2 Inf  51    3      0        5
+3  0.6413109         3 Inf  51    3      0        5
+4  0.7557845         4 Inf  51    3      0        5
+5  0.8792059         5 Inf  51    3      0        5
+6  0.4132232         1 Inf  51    3      0        5
+7  0.5435403         2 Inf  51    3      0        5
+8  0.6721280         3 Inf  51    3      0        5
+9  0.7858405         4 Inf  51    3      0        5
+10 0.8730933         5 Inf  51    3      0        5</code></pre>
 </div>
 </div>
 <p>　これまでと同様、予測値のpoint-rangeプロットを作成し、<code>Model</code>列を基準にファセットを分割する。ファセット分割については前期の<a href="../../materials/micro/visualization2.html">第13回</a>、<a href="../../materials/micro/visualization3.html">第14回</a>資料を参照すること。</p>

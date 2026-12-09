@@ -67,7 +67,7 @@ df <- read_csv("Data/M1.csv")
 ```{r}
 #| filename: "Code 02"
 df |> 
-  summarytools::descr(stats = c("mean", "sd", "min", "max", "n.valid"),
+  summarytools::descr(stats = c("mean", "med", "sd", "min", "max", "n.valid"),
                       transpose = TRUE, order = "p")
 ```
 
@@ -270,12 +270,19 @@ fit3_pred1 <- predictions(fit3,
 fit3_pred1
 ```
 
-　この結果に無駄な情報はないが、とりあえず注目するのは`First`の値、予測値、予測値の不確実性指標（主に信頼区間）である。ここでは`Estimate`列が予測値、`2.5%`と`97.5%`列が95%信頼区間の下限と上限だ。また、`Order`と`Duration`列を見るとそれぞれ5.5と10.6で固定されていることが分かる。
-
-　むろん、`First`以外の変数を平均値以外に固定することもできる。何より、「出場順番が5.5」というのはあり得ないし、芸歴10.6年というのも分かりにくい。以下では先ほどと同じ計算をするが、出場順番を5番目、芸歴を5年に固定してみよう。これは`datagrid()`内で指定できる。
+　この結果に無駄な情報はないが、とりあえず注目するのは`First`の値、予測値、予測値の不確実性指標（主に信頼区間）である。ここでは`Estimate`列が予測値、`2.5%`と`97.5%`列が95%信頼区間の下限と上限だ。ただ、これだけでは`Order`と`Duration`がどの値に固定されているかがわからない。これを確認するためには、`data.frame(fit3_pred1)`と入力する。
 
 ```{r}
 #| filename: "Code 18"
+data.frame(fit3_pred1)
+```
+
+また、`Duration`と`Order`列を見るとそれぞれ11と6に固定されていることが分かる。この値は`Duration`と`Order`の中央値（11と5.5）でも、平均値（10.6と5.5）でもない。`datagrid()`内に固定する値を指定しなかった場合、基本的に「平均値を丸めた値」に固定される（10.6と5.5を四捨五入すると11と6にになる）。
+
+　むろん、`First`以外の変数を任意の値に固定することもできる。何より、「出場順番が5.5」というのはあり得ないし、芸歴10.6年というのも分かりにくい。以下では先ほどと同じ計算をするが、出場順番を5番目、芸歴を5年に固定してみよう。これは`datagrid()`内で指定できる。
+
+```{r}
+#| filename: "Code 19"
 fit3_pred2 <- predictions(fit3,
                           newdata = datagrid(First    = c(0, 1),
                                              Order    = 5,
@@ -289,7 +296,7 @@ fit3_pred2
 　作図に入る前に注意事項について説明する。これは{marginaleffects}パッケージに仕様に関わるものである。先ほど出力した`fit3_pred2`で**表示される列名は「本当の」列名ではない**。表示された列名はユーザーが読みやすいように列名が変更されてから出力されており、`fit3_pred2`の列名とは異なる。たとえば、`Estimate`列には予測値が表示されているが、本当の列名は`estimate`だ。「本当の」列名が見たい場合は`print(オブジェクト名, style = "data.frame")`と入力する（`data.frame(オブジェクト名)`でもOK）。
 
 ```{r}
-#| filename: "Code 19"
+#| filename: "Code 20"
 print(fit3_pred2, style = "data.frame")
 ```
 
@@ -305,7 +312,7 @@ print(fit3_pred2, style = "data.frame")
 　それでは作図をし、`fit3_pred2_plot1`と名付けよう。
 
 ```{r}
-#| filename: "Code 20"
+#| filename: "Code 21"
 #| fig-width: 5
 #| fig-height: 5
 fit3_pred2_plot1 <- fit3_pred2 |> 
@@ -321,7 +328,7 @@ fit3_pred2_plot1
 　この`fit3_pred2_plot1`のままでも良いかも知れないが、横軸と0.25、0.50、0.75目盛りは無駄なので0と1のみ残したい。横軸が数値型変数の場合、目盛りの調整には`scale_x_continuous()`レイヤーを使用する。今回使う引数は`breaks`と`labels`であり、それぞれ目盛りの位置と目盛りのラベルのベクトルを割り当てる。目盛りの位置は0と1なので`breaks = c(0, 1)`、または`breaks = 0:1`であり、それぞれの目盛りに対応するラベルを指定する。今回は0と1を表示させるので`labels = c("0", "1")`にするが、`labels = c("その他", "初出場")`でも良い。
 
 ```{r}
-#| filename: "Code 21"
+#| filename: "Code 22"
 #| eval: false
 fit3_pred2_plot1 +
   scale_x_continuous(breaks = c(0, 1), labels = c("0", "1")) # 例1
@@ -347,7 +354,7 @@ fit3_pred2_plot1 +
 　同じやり方で出場順番（`Order`）と平均得点（`Score_Mean`）間の関係も可視化してみよう。まずは予測値の計算からだ。
 
 ```{r}
-#| filename: "Code 22"
+#| filename: "Code 23"
 fit3_pred3 <- predictions(fit3, newdata = datagrid(Order = 1:10))
 fit3_pred3
 ```
@@ -355,7 +362,7 @@ fit3_pred3
 　続いて可視化してみよう。`geom_pointrange()`の`x`のマッピングが`First`から`Order`に変わっただけだ（当たり前だが、横軸（`x`）にマッピングされた変数が変わったので`labs()`でラベルも修正する必要がある）。
 
 ```{r}
-#| filename: "Code 23"
+#| filename: "Code 24"
 #| fig-width: 7
 #| fig-height: 4
 fit3_pred3 |> 
@@ -369,7 +376,7 @@ fit3_pred3 |>
 　最後に芸歴（コンビ結成からの経過年数; `Duration`）と平均得点（`Score_Mean`）間の関係も確認してみよう。
 
 ```{r}
-#| filename: "Code 24"
+#| filename: "Code 25"
 fit3_pred4 <- predictions(fit3, newdata = datagrid(Duration = 2:16))
 fit3_pred4
 ```
@@ -377,7 +384,7 @@ fit3_pred4
 　続いて可視化してみよう。
 
 ```{r}
-#| filename: "Code 25"
+#| filename: "Code 26"
 #| fig-width: 7
 #| fig-height: 4
 fit3_pred4 |> 
@@ -391,7 +398,7 @@ fit3_pred4 |>
 　今回は`geom_pointrange()`のみで可視化してきたが、横軸の値が多くなりすぎると、ムカデのような形となり、かなり気持ち悪くなる。このような場合、折れ線グラフとリボン（`geom_ribbon()`）の組み合わせが有効だ。`geom_ribbon()`は信頼区間を示す時によく使うものであり、`x`、`ymin`、`ymax`にマッピングする必要がある。`geom_pointrange()`と使い方は同じだが、予測値の情報を持たないため、`y`は不要だ。まずは、リボンだけ出してみよう。
 
 ```{r}
-#| filename: "Code 26"
+#| filename: "Code 27"
 #| fig-width: 7
 #| fig-height: 4
 fit3_pred4 |> 
@@ -405,7 +412,7 @@ fit3_pred4 |>
 　このリボンの上に折れ線グラフを乗せるだけだ。ただし、リボンのデフォルト色はかなり暗めなので線が見えにくくなるだろう。リボンの色を明るめの灰色（`"gray70"`程度）にし、線はやや太め（1）にしてみよう。
 
 ```{r}
-#| filename: "Code 27"
+#| filename: "Code 28"
 #| fig-width: 7
 #| fig-height: 4
 fit3_pred4 |> 
@@ -586,7 +593,7 @@ fit3_pred4 |>
 　社会科学では主に有意水準$\alpha$を0.05（5%）に設定するが、10%か1%を使う場合もある。注意すべき点は使用する$\alpha$に応じて使用する信頼区間も変わる点だ。たとえば、$\alpha$ = 0.1を仮定するのであれば、90%（$= (1 - \alpha) \times 100$）信頼区間を使うこととなる。もう一度、芸歴（コンビ結成からの経過年数; `Duration`）と平均得点（`Score_Mean`）間の関係も確認してみよう。ただし、今回は70%信頼区間（$\alpha$ = 0.3）を使用する。95%以外の信頼区間を使うためには`predictions()`内の`conf_level`で指定する必要がある。たとえば、90%信頼区間（$\alpha$ = 0.1）であれば0.9、99%信頼区間（$\alpha$ = 0.01）であれば0.99である。以下の図では比較のために左に95%信頼区間（$\alpha$ = 0.05）も出している。
 
 ```{r}
-#| filename: "Code 28"
+#| filename: "Code 29"
 #| eval: false
 fit3_pred5 <- predictions(fit3, newdata = datagrid(Duration = 2:16),
                           conf_level = 0.7)
@@ -634,7 +641,7 @@ fit3_pred5 |>
 　$\alpha$を大きくすればするほど、信頼区間が狭くなることが分かる。`fit3`における芸歴（`Duration`）の$p$値は0.381であり、$\alpha$ = 0.05では統計的に有意ではなかった（$0.381 > 0.05$だから）。しかし、$\alpha$ = 0.6を採用すると統計的に有意になる（$0.381 < 0.6$だから）。この場合、信頼区間は40%信頼区間（$(1 - \alpha) \times 100$%信頼区間）を使うことになる。以下は予測値と40%信頼区間を示したものだ。
 
 ```{r}
-#| filename: "Code 29"
+#| filename: "Code 30"
 #| fig-width: 7
 #| fig-height: 4
 predictions(fit3, newdata = datagrid(Duration = 2:16),

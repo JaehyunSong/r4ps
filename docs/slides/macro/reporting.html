@@ -373,148 +373,104 @@
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">modelsummary</span>(fit1)</span></code></pre></div><button title="コピーする" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<!-- preamble start -->
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
 
     <script>
-
-      function styleCell_gd2g4z08oe44ywblfs4s(i, j, css_id) {
-          var table = document.getElementById("tinytable_gd2g4z08oe44ywblfs4s");
-          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
-          if (cell) {
-              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
-              cell.classList.add(css_id);
-          } else {
-              console.warn(`Cell at (${i}, ${j}) not found.`);
-          }
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_gd2g4z08oe44ywblfs4s');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_gd2g4z08oe44ywblfs4s(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_gd2g4z08oe44ywblfs4s");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
+      // Create table-specific functions using external factory
+      const tableFns_c4898vpna7bcq9wv3pgg = TinyTable.createTableFunctions("tinytable_c4898vpna7bcq9wv3pgg");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: 1, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 8, j: 0 }, { i: 5, j: 0 }, { i: 6, j: 0 }, { i: 7, j: 0 }, { i: 9, j: 0 }, { i: 10, j: 0 }, { i: 11, j: 0 },  ], css_id: 'tinytable_css_vo1c4i0ksn6mw77w0ctz',}, 
-          { positions: [ { i: 12, j: 0 },  ], css_id: 'tinytable_css_ssqs2gfy2fp8c21ujbuq',}, 
-          { positions: [ { i: 4, j: 0 },  ], css_id: 'tinytable_css_nrla7ake2glxcaj1r0ex',}, 
-          { positions: [ { i: 1, j: 1 }, { i: 2, j: 1 }, { i: 3, j: 1 }, { i: 8, j: 1 }, { i: 5, j: 1 }, { i: 6, j: 1 }, { i: 7, j: 1 }, { i: 9, j: 1 }, { i: 10, j: 1 }, { i: 11, j: 1 },  ], css_id: 'tinytable_css_jh8hjq1fuvehgdacuv8q',}, 
-          { positions: [ { i: 4, j: 1 },  ], css_id: 'tinytable_css_ih0kx43l9iumsf2cwbiz',}, 
-          { positions: [ { i: 12, j: 1 },  ], css_id: 'tinytable_css_disz78ziqunmuxrk3h2i',}, 
-          { positions: [ { i: 0, j: 1 },  ], css_id: 'tinytable_css_a55slzzxnb9gy7ehsapo',}, 
-          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_2573vp1tv5o6j7fsr5b1',}, 
+          { positions: [ { i: '12', j: 2 } ], css_id: 'tinytable_css_3eme8hkofk75483viz4e',}, 
+          { positions: [ { i: '4', j: 2 } ], css_id: 'tinytable_css_k7o80uov99fa87bugc77',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 } ], css_id: 'tinytable_css_xov8rjkoiv74chhrb61t',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_om1u5wg5fln5xmfxu8r9',}, 
+          { positions: [ { i: '12', j: 1 } ], css_id: 'tinytable_css_kbccqhe846gmx32k689t',}, 
+          { positions: [ { i: '4', j: 1 } ], css_id: 'tinytable_css_8iiq54896g0fj3coz8rd',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 } ], css_id: 'tinytable_css_yqchfsb7l21x2pheg3yi',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_ed9fjgst1qur45kkz64u',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  styleCell_gd2g4z08oe44ywblfs4s(cell.i, cell.j, group.css_id);
+                  tableFns_c4898vpna7bcq9wv3pgg.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script>
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
-      /* tinytable css entries after */
-      .table td.tinytable_css_vo1c4i0ksn6mw77w0ctz, .table th.tinytable_css_vo1c4i0ksn6mw77w0ctz { text-align: left; }
-      .table td.tinytable_css_ssqs2gfy2fp8c21ujbuq, .table th.tinytable_css_ssqs2gfy2fp8c21ujbuq { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_nrla7ake2glxcaj1r0ex, .table th.tinytable_css_nrla7ake2glxcaj1r0ex { text-align: left; border-bottom: solid black 0.05em; }
-      .table td.tinytable_css_jh8hjq1fuvehgdacuv8q, .table th.tinytable_css_jh8hjq1fuvehgdacuv8q { text-align: center; }
-      .table td.tinytable_css_ih0kx43l9iumsf2cwbiz, .table th.tinytable_css_ih0kx43l9iumsf2cwbiz { text-align: center; border-bottom: solid black 0.05em; }
-      .table td.tinytable_css_disz78ziqunmuxrk3h2i, .table th.tinytable_css_disz78ziqunmuxrk3h2i { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_a55slzzxnb9gy7ehsapo, .table th.tinytable_css_a55slzzxnb9gy7ehsapo { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
-      .table td.tinytable_css_2573vp1tv5o6j7fsr5b1, .table th.tinytable_css_2573vp1tv5o6j7fsr5b1 { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+    /* tinytable css entries after */
+    #tinytable_c4898vpna7bcq9wv3pgg td.tinytable_css_3eme8hkofk75483viz4e, #tinytable_c4898vpna7bcq9wv3pgg th.tinytable_css_3eme8hkofk75483viz4e {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_c4898vpna7bcq9wv3pgg td.tinytable_css_k7o80uov99fa87bugc77, #tinytable_c4898vpna7bcq9wv3pgg th.tinytable_css_k7o80uov99fa87bugc77 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_c4898vpna7bcq9wv3pgg td.tinytable_css_xov8rjkoiv74chhrb61t, #tinytable_c4898vpna7bcq9wv3pgg th.tinytable_css_xov8rjkoiv74chhrb61t { text-align: center }
+    #tinytable_c4898vpna7bcq9wv3pgg td.tinytable_css_om1u5wg5fln5xmfxu8r9, #tinytable_c4898vpna7bcq9wv3pgg th.tinytable_css_om1u5wg5fln5xmfxu8r9 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_c4898vpna7bcq9wv3pgg td.tinytable_css_kbccqhe846gmx32k689t, #tinytable_c4898vpna7bcq9wv3pgg th.tinytable_css_kbccqhe846gmx32k689t {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_c4898vpna7bcq9wv3pgg td.tinytable_css_8iiq54896g0fj3coz8rd, #tinytable_c4898vpna7bcq9wv3pgg th.tinytable_css_8iiq54896g0fj3coz8rd {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_c4898vpna7bcq9wv3pgg td.tinytable_css_yqchfsb7l21x2pheg3yi, #tinytable_c4898vpna7bcq9wv3pgg th.tinytable_css_yqchfsb7l21x2pheg3yi { text-align: left }
+    #tinytable_c4898vpna7bcq9wv3pgg td.tinytable_css_ed9fjgst1qur45kkz64u, #tinytable_c4898vpna7bcq9wv3pgg th.tinytable_css_ed9fjgst1qur45kkz64u {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
     </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_gd2g4z08oe44ywblfs4s" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        <thead>
+      <table class="tinytable" id="tinytable_c4898vpna7bcq9wv3pgg" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
+        <thead>
               <tr>
-                <th scope="col"> </th>
-                <th scope="col">(1)</th>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">(1)</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td>(Intercept)</td>
-                  <td>90.078</td>
+                  <td data-row="1" data-col="1">(Intercept)</td>
+                  <td data-row="1" data-col="2">90.078</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td>(0.649)</td>
+                  <td data-row="2" data-col="1"></td>
+                  <td data-row="2" data-col="2">(0.649)</td>
                 </tr>
                 <tr>
-                  <td>Order</td>
-                  <td>0.227</td>
+                  <td data-row="3" data-col="1">Order</td>
+                  <td data-row="3" data-col="2">0.227</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td>(0.105)</td>
+                  <td data-row="4" data-col="1"></td>
+                  <td data-row="4" data-col="2">(0.105)</td>
                 </tr>
                 <tr>
-                  <td>Num.Obs.</td>
-                  <td>60</td>
+                  <td data-row="5" data-col="1">Num.Obs.</td>
+                  <td data-row="5" data-col="2">60</td>
                 </tr>
                 <tr>
-                  <td>R2</td>
-                  <td>0.075</td>
+                  <td data-row="6" data-col="1">R2</td>
+                  <td data-row="6" data-col="2">0.075</td>
                 </tr>
                 <tr>
-                  <td>R2 Adj.</td>
-                  <td>0.059</td>
+                  <td data-row="7" data-col="1">R2 Adj.</td>
+                  <td data-row="7" data-col="2">0.059</td>
                 </tr>
                 <tr>
-                  <td>AIC</td>
-                  <td>275.6</td>
+                  <td data-row="8" data-col="1">AIC</td>
+                  <td data-row="8" data-col="2">275.6</td>
                 </tr>
                 <tr>
-                  <td>BIC</td>
-                  <td>281.9</td>
+                  <td data-row="9" data-col="1">BIC</td>
+                  <td data-row="9" data-col="2">281.9</td>
                 </tr>
                 <tr>
-                  <td>Log.Lik.</td>
-                  <td>-134.800</td>
+                  <td data-row="10" data-col="1">Log.Lik.</td>
+                  <td data-row="10" data-col="2">-134.800</td>
                 </tr>
                 <tr>
-                  <td>F</td>
-                  <td>4.727</td>
+                  <td data-row="11" data-col="1">F</td>
+                  <td data-row="11" data-col="2">4.727</td>
                 </tr>
                 <tr>
-                  <td>RMSE</td>
-                  <td>2.29</td>
+                  <td data-row="12" data-col="1">RMSE</td>
+                  <td data-row="12" data-col="2">2.29</td>
                 </tr>
         </tbody>
       </table>
@@ -548,148 +504,104 @@
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">modelsummary</span>(fit1, <span class="at">statistic =</span> <span class="st">"({p.value})"</span>, <span class="at">note =</span> <span class="st">"注：カッコ内はp値"</span>)</span></code></pre></div><button title="コピーする" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<!-- preamble start -->
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
 
     <script>
-
-      function styleCell_hwp2vhe42ou0xqj7t227(i, j, css_id) {
-          var table = document.getElementById("tinytable_hwp2vhe42ou0xqj7t227");
-          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
-          if (cell) {
-              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
-              cell.classList.add(css_id);
-          } else {
-              console.warn(`Cell at (${i}, ${j}) not found.`);
-          }
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_hwp2vhe42ou0xqj7t227');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_hwp2vhe42ou0xqj7t227(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_hwp2vhe42ou0xqj7t227");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
+      // Create table-specific functions using external factory
+      const tableFns_rrvlsa4bsfia2rs4xp5s = TinyTable.createTableFunctions("tinytable_rrvlsa4bsfia2rs4xp5s");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: 12, j: 1 },  ], css_id: 'tinytable_css_xdmgle9wzj3mg4xdj8ad',}, 
-          { positions: [ { i: 12, j: 0 },  ], css_id: 'tinytable_css_seq8vqwea3ujxu1a2hgj',}, 
-          { positions: [ { i: 1, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 8, j: 0 }, { i: 5, j: 0 }, { i: 6, j: 0 }, { i: 7, j: 0 }, { i: 9, j: 0 }, { i: 10, j: 0 }, { i: 11, j: 0 },  ], css_id: 'tinytable_css_saflndp7wa2jg2hit7s4',}, 
-          { positions: [ { i: 4, j: 0 },  ], css_id: 'tinytable_css_ouvymnosfmsr34nai5qi',}, 
-          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_j4a00ykjflc1m6npuvra',}, 
-          { positions: [ { i: 0, j: 1 },  ], css_id: 'tinytable_css_ir13oa590b0jdmt5d8l2',}, 
-          { positions: [ { i: 1, j: 1 }, { i: 2, j: 1 }, { i: 3, j: 1 }, { i: 8, j: 1 }, { i: 5, j: 1 }, { i: 6, j: 1 }, { i: 7, j: 1 }, { i: 9, j: 1 }, { i: 10, j: 1 }, { i: 11, j: 1 },  ], css_id: 'tinytable_css_gy1lozvldzd2rbgoqrw6',}, 
-          { positions: [ { i: 4, j: 1 },  ], css_id: 'tinytable_css_d7ecjo6eu6qrium5ydmp',}, 
+          { positions: [ { i: '12', j: 2 } ], css_id: 'tinytable_css_p0o1554e46uncams8bil',}, 
+          { positions: [ { i: '4', j: 2 } ], css_id: 'tinytable_css_6ei4qu3rrx8saaaq68e9',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 } ], css_id: 'tinytable_css_nrbp5c8zbatys48bqacc',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_69vk2c1988n596at7gh0',}, 
+          { positions: [ { i: '12', j: 1 } ], css_id: 'tinytable_css_z3xzj888vi5pjx7a0p6a',}, 
+          { positions: [ { i: '4', j: 1 } ], css_id: 'tinytable_css_v3ivarp9pxfwxpn58nzy',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 } ], css_id: 'tinytable_css_d5kggibjhjuo7gjqlo3u',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_hndfo85xgolk43nqsku4',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  styleCell_hwp2vhe42ou0xqj7t227(cell.i, cell.j, group.css_id);
+                  tableFns_rrvlsa4bsfia2rs4xp5s.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script>
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
-      /* tinytable css entries after */
-      .table td.tinytable_css_xdmgle9wzj3mg4xdj8ad, .table th.tinytable_css_xdmgle9wzj3mg4xdj8ad { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_seq8vqwea3ujxu1a2hgj, .table th.tinytable_css_seq8vqwea3ujxu1a2hgj { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_saflndp7wa2jg2hit7s4, .table th.tinytable_css_saflndp7wa2jg2hit7s4 { text-align: left; }
-      .table td.tinytable_css_ouvymnosfmsr34nai5qi, .table th.tinytable_css_ouvymnosfmsr34nai5qi { text-align: left; border-bottom: solid black 0.05em; }
-      .table td.tinytable_css_j4a00ykjflc1m6npuvra, .table th.tinytable_css_j4a00ykjflc1m6npuvra { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
-      .table td.tinytable_css_ir13oa590b0jdmt5d8l2, .table th.tinytable_css_ir13oa590b0jdmt5d8l2 { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
-      .table td.tinytable_css_gy1lozvldzd2rbgoqrw6, .table th.tinytable_css_gy1lozvldzd2rbgoqrw6 { text-align: center; }
-      .table td.tinytable_css_d7ecjo6eu6qrium5ydmp, .table th.tinytable_css_d7ecjo6eu6qrium5ydmp { text-align: center; border-bottom: solid black 0.05em; }
+    /* tinytable css entries after */
+    #tinytable_rrvlsa4bsfia2rs4xp5s td.tinytable_css_p0o1554e46uncams8bil, #tinytable_rrvlsa4bsfia2rs4xp5s th.tinytable_css_p0o1554e46uncams8bil {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_rrvlsa4bsfia2rs4xp5s td.tinytable_css_6ei4qu3rrx8saaaq68e9, #tinytable_rrvlsa4bsfia2rs4xp5s th.tinytable_css_6ei4qu3rrx8saaaq68e9 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_rrvlsa4bsfia2rs4xp5s td.tinytable_css_nrbp5c8zbatys48bqacc, #tinytable_rrvlsa4bsfia2rs4xp5s th.tinytable_css_nrbp5c8zbatys48bqacc { text-align: center }
+    #tinytable_rrvlsa4bsfia2rs4xp5s td.tinytable_css_69vk2c1988n596at7gh0, #tinytable_rrvlsa4bsfia2rs4xp5s th.tinytable_css_69vk2c1988n596at7gh0 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_rrvlsa4bsfia2rs4xp5s td.tinytable_css_z3xzj888vi5pjx7a0p6a, #tinytable_rrvlsa4bsfia2rs4xp5s th.tinytable_css_z3xzj888vi5pjx7a0p6a {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_rrvlsa4bsfia2rs4xp5s td.tinytable_css_v3ivarp9pxfwxpn58nzy, #tinytable_rrvlsa4bsfia2rs4xp5s th.tinytable_css_v3ivarp9pxfwxpn58nzy {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_rrvlsa4bsfia2rs4xp5s td.tinytable_css_d5kggibjhjuo7gjqlo3u, #tinytable_rrvlsa4bsfia2rs4xp5s th.tinytable_css_d5kggibjhjuo7gjqlo3u { text-align: left }
+    #tinytable_rrvlsa4bsfia2rs4xp5s td.tinytable_css_hndfo85xgolk43nqsku4, #tinytable_rrvlsa4bsfia2rs4xp5s th.tinytable_css_hndfo85xgolk43nqsku4 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
     </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_hwp2vhe42ou0xqj7t227" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        <thead>
+      <table class="tinytable" id="tinytable_rrvlsa4bsfia2rs4xp5s" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
+        <thead>
               <tr>
-                <th scope="col"> </th>
-                <th scope="col">(1)</th>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">(1)</th>
               </tr>
         </thead>
         <tfoot><tr><td colspan="2">注：カッコ内はp値</td></tr></tfoot>
         <tbody>
                 <tr>
-                  <td>(Intercept)</td>
-                  <td>90.078</td>
+                  <td data-row="1" data-col="1">(Intercept)</td>
+                  <td data-row="1" data-col="2">90.078</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td>(&lt;0.001)</td>
+                  <td data-row="2" data-col="1"></td>
+                  <td data-row="2" data-col="2">(&lt;0.001)</td>
                 </tr>
                 <tr>
-                  <td>Order</td>
-                  <td>0.227</td>
+                  <td data-row="3" data-col="1">Order</td>
+                  <td data-row="3" data-col="2">0.227</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td>(0.034)</td>
+                  <td data-row="4" data-col="1"></td>
+                  <td data-row="4" data-col="2">(0.034)</td>
                 </tr>
                 <tr>
-                  <td>Num.Obs.</td>
-                  <td>60</td>
+                  <td data-row="5" data-col="1">Num.Obs.</td>
+                  <td data-row="5" data-col="2">60</td>
                 </tr>
                 <tr>
-                  <td>R2</td>
-                  <td>0.075</td>
+                  <td data-row="6" data-col="1">R2</td>
+                  <td data-row="6" data-col="2">0.075</td>
                 </tr>
                 <tr>
-                  <td>R2 Adj.</td>
-                  <td>0.059</td>
+                  <td data-row="7" data-col="1">R2 Adj.</td>
+                  <td data-row="7" data-col="2">0.059</td>
                 </tr>
                 <tr>
-                  <td>AIC</td>
-                  <td>275.6</td>
+                  <td data-row="8" data-col="1">AIC</td>
+                  <td data-row="8" data-col="2">275.6</td>
                 </tr>
                 <tr>
-                  <td>BIC</td>
-                  <td>281.9</td>
+                  <td data-row="9" data-col="1">BIC</td>
+                  <td data-row="9" data-col="2">281.9</td>
                 </tr>
                 <tr>
-                  <td>Log.Lik.</td>
-                  <td>-134.800</td>
+                  <td data-row="10" data-col="1">Log.Lik.</td>
+                  <td data-row="10" data-col="2">-134.800</td>
                 </tr>
                 <tr>
-                  <td>F</td>
-                  <td>4.727</td>
+                  <td data-row="11" data-col="1">F</td>
+                  <td data-row="11" data-col="2">4.727</td>
                 </tr>
                 <tr>
-                  <td>RMSE</td>
-                  <td>2.29</td>
+                  <td data-row="12" data-col="1">RMSE</td>
+                  <td data-row="12" data-col="2">2.29</td>
                 </tr>
         </tbody>
       </table>
@@ -706,140 +618,96 @@
 <span id="cb6-3"><a aria-label="3"></a>             <span class="at">statistic =</span> <span class="cn">NULL</span>,</span>
 <span id="cb6-4"><a aria-label="4"></a>             <span class="at">note      =</span> <span class="st">"注：カッコ内は標準誤差"</span>)</span></code></pre></div><button title="コピーする" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<!-- preamble start -->
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
 
     <script>
-
-      function styleCell_4p5anfp6a7q2g0gbl7k5(i, j, css_id) {
-          var table = document.getElementById("tinytable_4p5anfp6a7q2g0gbl7k5");
-          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
-          if (cell) {
-              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
-              cell.classList.add(css_id);
-          } else {
-              console.warn(`Cell at (${i}, ${j}) not found.`);
-          }
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_4p5anfp6a7q2g0gbl7k5');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_4p5anfp6a7q2g0gbl7k5(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_4p5anfp6a7q2g0gbl7k5");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
+      // Create table-specific functions using external factory
+      const tableFns_ffwslb2ww5kgfui9461h = TinyTable.createTableFunctions("tinytable_ffwslb2ww5kgfui9461h");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: 10, j: 0 },  ], css_id: 'tinytable_css_w90mtaeyq0no16xl37s1',}, 
-          { positions: [ { i: 1, j: 0 }, { i: 6, j: 0 }, { i: 3, j: 0 }, { i: 4, j: 0 }, { i: 5, j: 0 }, { i: 7, j: 0 }, { i: 8, j: 0 }, { i: 9, j: 0 },  ], css_id: 'tinytable_css_ldpjjiu5xvnudggjvy8s',}, 
-          { positions: [ { i: 10, j: 1 },  ], css_id: 'tinytable_css_jmrl69llrovzm3b9wd3s',}, 
-          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_j54o63bytapmgbhow3cm',}, 
-          { positions: [ { i: 2, j: 0 },  ], css_id: 'tinytable_css_fz77uu241fdbbd1cc2ur',}, 
-          { positions: [ { i: 0, j: 1 },  ], css_id: 'tinytable_css_1ph4ribpsxtm5otoyn8z',}, 
-          { positions: [ { i: 1, j: 1 }, { i: 6, j: 1 }, { i: 3, j: 1 }, { i: 4, j: 1 }, { i: 5, j: 1 }, { i: 7, j: 1 }, { i: 8, j: 1 }, { i: 9, j: 1 },  ], css_id: 'tinytable_css_1lq080ufrayl11lzcpka',}, 
-          { positions: [ { i: 2, j: 1 },  ], css_id: 'tinytable_css_0e1m1dgttqnxc8gpj7ub',}, 
+          { positions: [ { i: '10', j: 2 } ], css_id: 'tinytable_css_nywg0qovnaif4jtas9q9',}, 
+          { positions: [ { i: '2', j: 2 } ], css_id: 'tinytable_css_bhk4gq5s9gq7bzb9pos3',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 } ], css_id: 'tinytable_css_2wu7o4ct791kb8fe5bi0',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_1f8v1i4o4g0sumceteyo',}, 
+          { positions: [ { i: '10', j: 1 } ], css_id: 'tinytable_css_i0jc6txid9doed1w7l01',}, 
+          { positions: [ { i: '2', j: 1 } ], css_id: 'tinytable_css_pdab4oow8w9awxxr3pzl',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 } ], css_id: 'tinytable_css_yzkbwue7d4ohjlf9vhuk',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_dnmg5fdy35k3b7sjfj1d',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  styleCell_4p5anfp6a7q2g0gbl7k5(cell.i, cell.j, group.css_id);
+                  tableFns_ffwslb2ww5kgfui9461h.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script>
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
-      /* tinytable css entries after */
-      .table td.tinytable_css_w90mtaeyq0no16xl37s1, .table th.tinytable_css_w90mtaeyq0no16xl37s1 { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_ldpjjiu5xvnudggjvy8s, .table th.tinytable_css_ldpjjiu5xvnudggjvy8s { text-align: left; }
-      .table td.tinytable_css_jmrl69llrovzm3b9wd3s, .table th.tinytable_css_jmrl69llrovzm3b9wd3s { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_j54o63bytapmgbhow3cm, .table th.tinytable_css_j54o63bytapmgbhow3cm { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
-      .table td.tinytable_css_fz77uu241fdbbd1cc2ur, .table th.tinytable_css_fz77uu241fdbbd1cc2ur { text-align: left; border-bottom: solid black 0.05em; }
-      .table td.tinytable_css_1ph4ribpsxtm5otoyn8z, .table th.tinytable_css_1ph4ribpsxtm5otoyn8z { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
-      .table td.tinytable_css_1lq080ufrayl11lzcpka, .table th.tinytable_css_1lq080ufrayl11lzcpka { text-align: center; }
-      .table td.tinytable_css_0e1m1dgttqnxc8gpj7ub, .table th.tinytable_css_0e1m1dgttqnxc8gpj7ub { text-align: center; border-bottom: solid black 0.05em; }
+    /* tinytable css entries after */
+    #tinytable_ffwslb2ww5kgfui9461h td.tinytable_css_nywg0qovnaif4jtas9q9, #tinytable_ffwslb2ww5kgfui9461h th.tinytable_css_nywg0qovnaif4jtas9q9 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_ffwslb2ww5kgfui9461h td.tinytable_css_bhk4gq5s9gq7bzb9pos3, #tinytable_ffwslb2ww5kgfui9461h th.tinytable_css_bhk4gq5s9gq7bzb9pos3 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_ffwslb2ww5kgfui9461h td.tinytable_css_2wu7o4ct791kb8fe5bi0, #tinytable_ffwslb2ww5kgfui9461h th.tinytable_css_2wu7o4ct791kb8fe5bi0 { text-align: center }
+    #tinytable_ffwslb2ww5kgfui9461h td.tinytable_css_1f8v1i4o4g0sumceteyo, #tinytable_ffwslb2ww5kgfui9461h th.tinytable_css_1f8v1i4o4g0sumceteyo {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_ffwslb2ww5kgfui9461h td.tinytable_css_i0jc6txid9doed1w7l01, #tinytable_ffwslb2ww5kgfui9461h th.tinytable_css_i0jc6txid9doed1w7l01 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_ffwslb2ww5kgfui9461h td.tinytable_css_pdab4oow8w9awxxr3pzl, #tinytable_ffwslb2ww5kgfui9461h th.tinytable_css_pdab4oow8w9awxxr3pzl {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_ffwslb2ww5kgfui9461h td.tinytable_css_yzkbwue7d4ohjlf9vhuk, #tinytable_ffwslb2ww5kgfui9461h th.tinytable_css_yzkbwue7d4ohjlf9vhuk { text-align: left }
+    #tinytable_ffwslb2ww5kgfui9461h td.tinytable_css_dnmg5fdy35k3b7sjfj1d, #tinytable_ffwslb2ww5kgfui9461h th.tinytable_css_dnmg5fdy35k3b7sjfj1d {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
     </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_4p5anfp6a7q2g0gbl7k5" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        <thead>
+      <table class="tinytable" id="tinytable_ffwslb2ww5kgfui9461h" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
+        <thead>
               <tr>
-                <th scope="col"> </th>
-                <th scope="col">(1)</th>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">(1)</th>
               </tr>
         </thead>
         <tfoot><tr><td colspan="2">注：カッコ内は標準誤差</td></tr></tfoot>
         <tbody>
                 <tr>
-                  <td>(Intercept)</td>
-                  <td>90.078 (0.649)</td>
+                  <td data-row="1" data-col="1">(Intercept)</td>
+                  <td data-row="1" data-col="2">90.078 (0.649)</td>
                 </tr>
                 <tr>
-                  <td>Order</td>
-                  <td>0.227 (0.105)</td>
+                  <td data-row="2" data-col="1">Order</td>
+                  <td data-row="2" data-col="2">0.227 (0.105)</td>
                 </tr>
                 <tr>
-                  <td>Num.Obs.</td>
-                  <td>60</td>
+                  <td data-row="3" data-col="1">Num.Obs.</td>
+                  <td data-row="3" data-col="2">60</td>
                 </tr>
                 <tr>
-                  <td>R2</td>
-                  <td>0.075</td>
+                  <td data-row="4" data-col="1">R2</td>
+                  <td data-row="4" data-col="2">0.075</td>
                 </tr>
                 <tr>
-                  <td>R2 Adj.</td>
-                  <td>0.059</td>
+                  <td data-row="5" data-col="1">R2 Adj.</td>
+                  <td data-row="5" data-col="2">0.059</td>
                 </tr>
                 <tr>
-                  <td>AIC</td>
-                  <td>275.6</td>
+                  <td data-row="6" data-col="1">AIC</td>
+                  <td data-row="6" data-col="2">275.6</td>
                 </tr>
                 <tr>
-                  <td>BIC</td>
-                  <td>281.9</td>
+                  <td data-row="7" data-col="1">BIC</td>
+                  <td data-row="7" data-col="2">281.9</td>
                 </tr>
                 <tr>
-                  <td>Log.Lik.</td>
-                  <td>-134.800</td>
+                  <td data-row="8" data-col="1">Log.Lik.</td>
+                  <td data-row="8" data-col="2">-134.800</td>
                 </tr>
                 <tr>
-                  <td>F</td>
-                  <td>4.727</td>
+                  <td data-row="9" data-col="1">F</td>
+                  <td data-row="9" data-col="2">4.727</td>
                 </tr>
                 <tr>
-                  <td>RMSE</td>
-                  <td>2.29</td>
+                  <td data-row="10" data-col="1">RMSE</td>
+                  <td data-row="10" data-col="2">2.29</td>
                 </tr>
         </tbody>
       </table>
@@ -856,140 +724,96 @@
 <span id="cb7-3"><a aria-label="3"></a>             <span class="at">statistic =</span> <span class="cn">NULL</span>,</span>
 <span id="cb7-4"><a aria-label="4"></a>             <span class="at">note      =</span> <span class="st">"注：カッコ内は95%信頼区間"</span>)</span></code></pre></div><button title="コピーする" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<!-- preamble start -->
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
 
     <script>
-
-      function styleCell_j1tewg2w03c5uiinb16y(i, j, css_id) {
-          var table = document.getElementById("tinytable_j1tewg2w03c5uiinb16y");
-          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
-          if (cell) {
-              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
-              cell.classList.add(css_id);
-          } else {
-              console.warn(`Cell at (${i}, ${j}) not found.`);
-          }
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_j1tewg2w03c5uiinb16y');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_j1tewg2w03c5uiinb16y(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_j1tewg2w03c5uiinb16y");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
+      // Create table-specific functions using external factory
+      const tableFns_gft2rnbww68krwwtpemh = TinyTable.createTableFunctions("tinytable_gft2rnbww68krwwtpemh");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: 1, j: 0 }, { i: 6, j: 0 }, { i: 3, j: 0 }, { i: 4, j: 0 }, { i: 5, j: 0 }, { i: 7, j: 0 }, { i: 8, j: 0 }, { i: 9, j: 0 },  ], css_id: 'tinytable_css_ywjbf50x5s9sdebgm5kf',}, 
-          { positions: [ { i: 10, j: 0 },  ], css_id: 'tinytable_css_t93siuooyg97vlr4wt6z',}, 
-          { positions: [ { i: 0, j: 1 },  ], css_id: 'tinytable_css_s3d6pd6ijrv5jo813d88',}, 
-          { positions: [ { i: 2, j: 0 },  ], css_id: 'tinytable_css_p8280dz5lkofmhbeo3mq',}, 
-          { positions: [ { i: 2, j: 1 },  ], css_id: 'tinytable_css_m1u8f6bbsiin6cwwr8gf',}, 
-          { positions: [ { i: 10, j: 1 },  ], css_id: 'tinytable_css_epxrira1sh4b3x6a9hvm',}, 
-          { positions: [ { i: 1, j: 1 }, { i: 6, j: 1 }, { i: 3, j: 1 }, { i: 4, j: 1 }, { i: 5, j: 1 }, { i: 7, j: 1 }, { i: 8, j: 1 }, { i: 9, j: 1 },  ], css_id: 'tinytable_css_1vuao5q72lp5ok62ru0y',}, 
-          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_08ieboml34ne8g83bqv3',}, 
+          { positions: [ { i: '10', j: 2 } ], css_id: 'tinytable_css_dfoesqkfefe2mz6irb1z',}, 
+          { positions: [ { i: '2', j: 2 } ], css_id: 'tinytable_css_s281ik8trv5vfxibagcn',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 } ], css_id: 'tinytable_css_ittzcghri9kum9x2ppr0',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_vjy9r4fvbtcmnfbotryp',}, 
+          { positions: [ { i: '10', j: 1 } ], css_id: 'tinytable_css_zajaitdcyway2byvf2l4',}, 
+          { positions: [ { i: '2', j: 1 } ], css_id: 'tinytable_css_ijlpojwgh5cnzuxnlxc3',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 } ], css_id: 'tinytable_css_ly9i9p5zh5bk7482kkus',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_phddpt9c68r9ap02ccoe',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  styleCell_j1tewg2w03c5uiinb16y(cell.i, cell.j, group.css_id);
+                  tableFns_gft2rnbww68krwwtpemh.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script>
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
-      /* tinytable css entries after */
-      .table td.tinytable_css_ywjbf50x5s9sdebgm5kf, .table th.tinytable_css_ywjbf50x5s9sdebgm5kf { text-align: left; }
-      .table td.tinytable_css_t93siuooyg97vlr4wt6z, .table th.tinytable_css_t93siuooyg97vlr4wt6z { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_s3d6pd6ijrv5jo813d88, .table th.tinytable_css_s3d6pd6ijrv5jo813d88 { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
-      .table td.tinytable_css_p8280dz5lkofmhbeo3mq, .table th.tinytable_css_p8280dz5lkofmhbeo3mq { text-align: left; border-bottom: solid black 0.05em; }
-      .table td.tinytable_css_m1u8f6bbsiin6cwwr8gf, .table th.tinytable_css_m1u8f6bbsiin6cwwr8gf { text-align: center; border-bottom: solid black 0.05em; }
-      .table td.tinytable_css_epxrira1sh4b3x6a9hvm, .table th.tinytable_css_epxrira1sh4b3x6a9hvm { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_1vuao5q72lp5ok62ru0y, .table th.tinytable_css_1vuao5q72lp5ok62ru0y { text-align: center; }
-      .table td.tinytable_css_08ieboml34ne8g83bqv3, .table th.tinytable_css_08ieboml34ne8g83bqv3 { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+    /* tinytable css entries after */
+    #tinytable_gft2rnbww68krwwtpemh td.tinytable_css_dfoesqkfefe2mz6irb1z, #tinytable_gft2rnbww68krwwtpemh th.tinytable_css_dfoesqkfefe2mz6irb1z {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_gft2rnbww68krwwtpemh td.tinytable_css_s281ik8trv5vfxibagcn, #tinytable_gft2rnbww68krwwtpemh th.tinytable_css_s281ik8trv5vfxibagcn {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_gft2rnbww68krwwtpemh td.tinytable_css_ittzcghri9kum9x2ppr0, #tinytable_gft2rnbww68krwwtpemh th.tinytable_css_ittzcghri9kum9x2ppr0 { text-align: center }
+    #tinytable_gft2rnbww68krwwtpemh td.tinytable_css_vjy9r4fvbtcmnfbotryp, #tinytable_gft2rnbww68krwwtpemh th.tinytable_css_vjy9r4fvbtcmnfbotryp {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_gft2rnbww68krwwtpemh td.tinytable_css_zajaitdcyway2byvf2l4, #tinytable_gft2rnbww68krwwtpemh th.tinytable_css_zajaitdcyway2byvf2l4 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_gft2rnbww68krwwtpemh td.tinytable_css_ijlpojwgh5cnzuxnlxc3, #tinytable_gft2rnbww68krwwtpemh th.tinytable_css_ijlpojwgh5cnzuxnlxc3 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_gft2rnbww68krwwtpemh td.tinytable_css_ly9i9p5zh5bk7482kkus, #tinytable_gft2rnbww68krwwtpemh th.tinytable_css_ly9i9p5zh5bk7482kkus { text-align: left }
+    #tinytable_gft2rnbww68krwwtpemh td.tinytable_css_phddpt9c68r9ap02ccoe, #tinytable_gft2rnbww68krwwtpemh th.tinytable_css_phddpt9c68r9ap02ccoe {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
     </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_j1tewg2w03c5uiinb16y" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        <thead>
+      <table class="tinytable" id="tinytable_gft2rnbww68krwwtpemh" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
+        <thead>
               <tr>
-                <th scope="col"> </th>
-                <th scope="col">(1)</th>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">(1)</th>
               </tr>
         </thead>
         <tfoot><tr><td colspan="2">注：カッコ内は95%信頼区間</td></tr></tfoot>
         <tbody>
                 <tr>
-                  <td>(Intercept)</td>
-                  <td>90.078 [88.779, 91.377]</td>
+                  <td data-row="1" data-col="1">(Intercept)</td>
+                  <td data-row="1" data-col="2">90.078 [88.779, 91.377]</td>
                 </tr>
                 <tr>
-                  <td>Order</td>
-                  <td>0.227 [0.018, 0.437]</td>
+                  <td data-row="2" data-col="1">Order</td>
+                  <td data-row="2" data-col="2">0.227 [0.018, 0.437]</td>
                 </tr>
                 <tr>
-                  <td>Num.Obs.</td>
-                  <td>60</td>
+                  <td data-row="3" data-col="1">Num.Obs.</td>
+                  <td data-row="3" data-col="2">60</td>
                 </tr>
                 <tr>
-                  <td>R2</td>
-                  <td>0.075</td>
+                  <td data-row="4" data-col="1">R2</td>
+                  <td data-row="4" data-col="2">0.075</td>
                 </tr>
                 <tr>
-                  <td>R2 Adj.</td>
-                  <td>0.059</td>
+                  <td data-row="5" data-col="1">R2 Adj.</td>
+                  <td data-row="5" data-col="2">0.059</td>
                 </tr>
                 <tr>
-                  <td>AIC</td>
-                  <td>275.6</td>
+                  <td data-row="6" data-col="1">AIC</td>
+                  <td data-row="6" data-col="2">275.6</td>
                 </tr>
                 <tr>
-                  <td>BIC</td>
-                  <td>281.9</td>
+                  <td data-row="7" data-col="1">BIC</td>
+                  <td data-row="7" data-col="2">281.9</td>
                 </tr>
                 <tr>
-                  <td>Log.Lik.</td>
-                  <td>-134.800</td>
+                  <td data-row="8" data-col="1">Log.Lik.</td>
+                  <td data-row="8" data-col="2">-134.800</td>
                 </tr>
                 <tr>
-                  <td>F</td>
-                  <td>4.727</td>
+                  <td data-row="9" data-col="1">F</td>
+                  <td data-row="9" data-col="2">4.727</td>
                 </tr>
                 <tr>
-                  <td>RMSE</td>
-                  <td>2.29</td>
+                  <td data-row="10" data-col="1">RMSE</td>
+                  <td data-row="10" data-col="2">2.29</td>
                 </tr>
         </tbody>
       </table>
@@ -1040,128 +864,84 @@
 </div><div class="column" style="width:33%;">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<!-- preamble start -->
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
 
     <script>
-
-      function styleCell_1h641e348koprcy233k0(i, j, css_id) {
-          var table = document.getElementById("tinytable_1h641e348koprcy233k0");
-          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
-          if (cell) {
-              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
-              cell.classList.add(css_id);
-          } else {
-              console.warn(`Cell at (${i}, ${j}) not found.`);
-          }
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_1h641e348koprcy233k0');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_1h641e348koprcy233k0(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_1h641e348koprcy233k0");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
+      // Create table-specific functions using external factory
+      const tableFns_j4cix7lluqfdu72w6hi8 = TinyTable.createTableFunctions("tinytable_j4cix7lluqfdu72w6hi8");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: 7, j: 0 },  ], css_id: 'tinytable_css_zl11utkxjvsptqqkuzid',}, 
-          { positions: [ { i: 4, j: 0 },  ], css_id: 'tinytable_css_s3v1w14gevzyexlbzypd',}, 
-          { positions: [ { i: 4, j: 1 },  ], css_id: 'tinytable_css_qoesv1wn93n08no18x1e',}, 
-          { positions: [ { i: 1, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 5, j: 0 }, { i: 6, j: 0 },  ], css_id: 'tinytable_css_nstzl1k9gwcdvsc18zd1',}, 
-          { positions: [ { i: 1, j: 1 }, { i: 2, j: 1 }, { i: 3, j: 1 }, { i: 5, j: 1 }, { i: 6, j: 1 },  ], css_id: 'tinytable_css_dh2gv5f787dn8rio2do6',}, 
-          { positions: [ { i: 0, j: 1 },  ], css_id: 'tinytable_css_692tf53xeyjev51wqex6',}, 
-          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_4l3rq2evetl4roqjtwg4',}, 
-          { positions: [ { i: 7, j: 1 },  ], css_id: 'tinytable_css_149h7udamq3lp2zwaraf',}, 
+          { positions: [ { i: '7', j: 2 } ], css_id: 'tinytable_css_orl6ji9jyifq5mlzh4ta',}, 
+          { positions: [ { i: '4', j: 2 } ], css_id: 'tinytable_css_x9zhwee83i6w3ckvu9gg',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 } ], css_id: 'tinytable_css_569jrjpnmbscxsx0rn44',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_rk0vcs4h7468es0rdjbm',}, 
+          { positions: [ { i: '7', j: 1 } ], css_id: 'tinytable_css_50643bsbllc65id0t0a1',}, 
+          { positions: [ { i: '4', j: 1 } ], css_id: 'tinytable_css_rlrhphp1ewgyij4ccon2',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 } ], css_id: 'tinytable_css_l83q2sai3v3fahs672eq',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_dpon8exe2rk9p8lgjuxd',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  styleCell_1h641e348koprcy233k0(cell.i, cell.j, group.css_id);
+                  tableFns_j4cix7lluqfdu72w6hi8.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script>
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
-      /* tinytable css entries after */
-      .table td.tinytable_css_zl11utkxjvsptqqkuzid, .table th.tinytable_css_zl11utkxjvsptqqkuzid { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_s3v1w14gevzyexlbzypd, .table th.tinytable_css_s3v1w14gevzyexlbzypd { text-align: left; border-bottom: solid black 0.05em; }
-      .table td.tinytable_css_qoesv1wn93n08no18x1e, .table th.tinytable_css_qoesv1wn93n08no18x1e { text-align: center; border-bottom: solid black 0.05em; }
-      .table td.tinytable_css_nstzl1k9gwcdvsc18zd1, .table th.tinytable_css_nstzl1k9gwcdvsc18zd1 { text-align: left; }
-      .table td.tinytable_css_dh2gv5f787dn8rio2do6, .table th.tinytable_css_dh2gv5f787dn8rio2do6 { text-align: center; }
-      .table td.tinytable_css_692tf53xeyjev51wqex6, .table th.tinytable_css_692tf53xeyjev51wqex6 { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
-      .table td.tinytable_css_4l3rq2evetl4roqjtwg4, .table th.tinytable_css_4l3rq2evetl4roqjtwg4 { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
-      .table td.tinytable_css_149h7udamq3lp2zwaraf, .table th.tinytable_css_149h7udamq3lp2zwaraf { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
+    /* tinytable css entries after */
+    #tinytable_j4cix7lluqfdu72w6hi8 td.tinytable_css_orl6ji9jyifq5mlzh4ta, #tinytable_j4cix7lluqfdu72w6hi8 th.tinytable_css_orl6ji9jyifq5mlzh4ta {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_j4cix7lluqfdu72w6hi8 td.tinytable_css_x9zhwee83i6w3ckvu9gg, #tinytable_j4cix7lluqfdu72w6hi8 th.tinytable_css_x9zhwee83i6w3ckvu9gg {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_j4cix7lluqfdu72w6hi8 td.tinytable_css_569jrjpnmbscxsx0rn44, #tinytable_j4cix7lluqfdu72w6hi8 th.tinytable_css_569jrjpnmbscxsx0rn44 { text-align: center }
+    #tinytable_j4cix7lluqfdu72w6hi8 td.tinytable_css_rk0vcs4h7468es0rdjbm, #tinytable_j4cix7lluqfdu72w6hi8 th.tinytable_css_rk0vcs4h7468es0rdjbm {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_j4cix7lluqfdu72w6hi8 td.tinytable_css_50643bsbllc65id0t0a1, #tinytable_j4cix7lluqfdu72w6hi8 th.tinytable_css_50643bsbllc65id0t0a1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_j4cix7lluqfdu72w6hi8 td.tinytable_css_rlrhphp1ewgyij4ccon2, #tinytable_j4cix7lluqfdu72w6hi8 th.tinytable_css_rlrhphp1ewgyij4ccon2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_j4cix7lluqfdu72w6hi8 td.tinytable_css_l83q2sai3v3fahs672eq, #tinytable_j4cix7lluqfdu72w6hi8 th.tinytable_css_l83q2sai3v3fahs672eq { text-align: left }
+    #tinytable_j4cix7lluqfdu72w6hi8 td.tinytable_css_dpon8exe2rk9p8lgjuxd, #tinytable_j4cix7lluqfdu72w6hi8 th.tinytable_css_dpon8exe2rk9p8lgjuxd {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
     </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_1h641e348koprcy233k0" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        <thead>
+      <table class="tinytable" id="tinytable_j4cix7lluqfdu72w6hi8" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
+        <thead>
               <tr>
-                <th scope="col"> </th>
-                <th scope="col">(1)</th>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">(1)</th>
               </tr>
         </thead>
         <tfoot><tr><td colspan="2">注：カッコ内はp値</td></tr></tfoot>
         <tbody>
                 <tr>
-                  <td>(Intercept)</td>
-                  <td>89.605 (&lt;0.001)</td>
+                  <td data-row="1" data-col="1">(Intercept)</td>
+                  <td data-row="1" data-col="2">89.605 (&lt;0.001)</td>
                 </tr>
                 <tr>
-                  <td>Order</td>
-                  <td>0.258 (0.016)</td>
+                  <td data-row="2" data-col="1">Order</td>
+                  <td data-row="2" data-col="2">0.258 (0.016)</td>
                 </tr>
                 <tr>
-                  <td>First</td>
-                  <td>-0.963 (0.128)</td>
+                  <td data-row="3" data-col="1">First</td>
+                  <td data-row="3" data-col="2">-0.963 (0.128)</td>
                 </tr>
                 <tr>
-                  <td>Duration</td>
-                  <td>0.076 (0.381)</td>
+                  <td data-row="4" data-col="1">Duration</td>
+                  <td data-row="4" data-col="2">0.076 (0.381)</td>
                 </tr>
                 <tr>
-                  <td>Num.Obs.</td>
-                  <td>60</td>
+                  <td data-row="5" data-col="1">Num.Obs.</td>
+                  <td data-row="5" data-col="2">60</td>
                 </tr>
                 <tr>
-                  <td>R2</td>
-                  <td>0.144</td>
+                  <td data-row="6" data-col="1">R2</td>
+                  <td data-row="6" data-col="2">0.144</td>
                 </tr>
                 <tr>
-                  <td>R2 Adj.</td>
-                  <td>0.098</td>
+                  <td data-row="7" data-col="1">R2 Adj.</td>
+                  <td data-row="7" data-col="2">0.098</td>
                 </tr>
         </tbody>
       </table>
@@ -1182,168 +962,124 @@
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="fu">modelsummary</span>(<span class="fu">list</span>(fit1, fit2, fit3),</span>
 <span id="cb11-2"><a aria-label="2"></a>             <span class="at">gof_map =</span> <span class="fu">c</span>(<span class="st">"nobs"</span>, <span class="st">"r.squared"</span>, <span class="st">"adj.r.squared"</span>))</span></code></pre></div><button title="コピーする" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<!-- preamble start -->
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
 
     <script>
-
-      function styleCell_sb51qi4ym5ncmf2eqigi(i, j, css_id) {
-          var table = document.getElementById("tinytable_sb51qi4ym5ncmf2eqigi");
-          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
-          if (cell) {
-              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
-              cell.classList.add(css_id);
-          } else {
-              console.warn(`Cell at (${i}, ${j}) not found.`);
-          }
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_sb51qi4ym5ncmf2eqigi');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_sb51qi4ym5ncmf2eqigi(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_sb51qi4ym5ncmf2eqigi");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
+      // Create table-specific functions using external factory
+      const tableFns_9wezknln7ulj8vxfb580 = TinyTable.createTableFunctions("tinytable_9wezknln7ulj8vxfb580");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: 1, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 4, j: 0 }, { i: 5, j: 0 }, { i: 6, j: 0 }, { i: 7, j: 0 }, { i: 9, j: 0 }, { i: 10, j: 0 },  ], css_id: 'tinytable_css_reghor8x5chlis2x7rtn',}, 
-          { positions: [ { i: 8, j: 0 },  ], css_id: 'tinytable_css_opj2ti20liz5t0q3jf7a',}, 
-          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_fp5e3u6ox41gmiuo6bmu',}, 
-          { positions: [ { i: 11, j: 2 }, { i: 11, j: 1 }, { i: 11, j: 3 },  ], css_id: 'tinytable_css_fmgpr5bvi0ru0d7bjlj2',}, 
-          { positions: [ { i: 8, j: 3 }, { i: 8, j: 2 }, { i: 8, j: 1 },  ], css_id: 'tinytable_css_bs2pajuyz1ka41mnt7q2',}, 
-          { positions: [ { i: 0, j: 1 }, { i: 0, j: 3 }, { i: 0, j: 2 },  ], css_id: 'tinytable_css_aeyalnuctg1ul2bn87ye',}, 
-          { positions: [ { i: 1, j: 1 }, { i: 2, j: 1 }, { i: 5, j: 1 }, { i: 6, j: 1 }, { i: 3, j: 1 }, { i: 4, j: 1 }, { i: 9, j: 1 }, { i: 10, j: 1 }, { i: 7, j: 1 }, { i: 9, j: 2 }, { i: 1, j: 2 }, { i: 2, j: 2 }, { i: 3, j: 2 }, { i: 4, j: 2 }, { i: 5, j: 2 }, { i: 6, j: 2 }, { i: 7, j: 2 }, { i: 9, j: 3 }, { i: 10, j: 3 }, { i: 10, j: 2 }, { i: 3, j: 3 }, { i: 4, j: 3 }, { i: 1, j: 3 }, { i: 2, j: 3 }, { i: 7, j: 3 }, { i: 5, j: 3 }, { i: 6, j: 3 },  ], css_id: 'tinytable_css_708n8c7d86jy9c4xwt3b',}, 
-          { positions: [ { i: 11, j: 0 },  ], css_id: 'tinytable_css_3y54amihluq6z29ugluj',}, 
+          { positions: [ { i: '11', j: 2 }, { i: '11', j: 3 }, { i: '11', j: 4 } ], css_id: 'tinytable_css_8euev2651vqodl55cjbx',}, 
+          { positions: [ { i: '8', j: 2 }, { i: '8', j: 3 }, { i: '8', j: 4 } ], css_id: 'tinytable_css_w0nu4n6nk033uopbkiwt',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '9', j: 3 }, { i: '10', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '9', j: 4 }, { i: '10', j: 4 } ], css_id: 'tinytable_css_xd58cnidxfmic7h3mzr9',}, 
+          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_16tt0kovnwpps5g5sn3w',}, 
+          { positions: [ { i: '11', j: 1 } ], css_id: 'tinytable_css_9exp0msnp752xllv6ebu',}, 
+          { positions: [ { i: '8', j: 1 } ], css_id: 'tinytable_css_6ltaicmn6lfxx6t2fvqe',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 } ], css_id: 'tinytable_css_vbf3su206fl3ksrisg3q',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_etrxliacliqlbwtfacz3',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  styleCell_sb51qi4ym5ncmf2eqigi(cell.i, cell.j, group.css_id);
+                  tableFns_9wezknln7ulj8vxfb580.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script>
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
-      /* tinytable css entries after */
-      .table td.tinytable_css_reghor8x5chlis2x7rtn, .table th.tinytable_css_reghor8x5chlis2x7rtn { text-align: left; }
-      .table td.tinytable_css_opj2ti20liz5t0q3jf7a, .table th.tinytable_css_opj2ti20liz5t0q3jf7a { text-align: left; border-bottom: solid black 0.05em; }
-      .table td.tinytable_css_fp5e3u6ox41gmiuo6bmu, .table th.tinytable_css_fp5e3u6ox41gmiuo6bmu { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
-      .table td.tinytable_css_fmgpr5bvi0ru0d7bjlj2, .table th.tinytable_css_fmgpr5bvi0ru0d7bjlj2 { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_bs2pajuyz1ka41mnt7q2, .table th.tinytable_css_bs2pajuyz1ka41mnt7q2 { text-align: center; border-bottom: solid black 0.05em; }
-      .table td.tinytable_css_aeyalnuctg1ul2bn87ye, .table th.tinytable_css_aeyalnuctg1ul2bn87ye { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
-      .table td.tinytable_css_708n8c7d86jy9c4xwt3b, .table th.tinytable_css_708n8c7d86jy9c4xwt3b { text-align: center; }
-      .table td.tinytable_css_3y54amihluq6z29ugluj, .table th.tinytable_css_3y54amihluq6z29ugluj { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
+    /* tinytable css entries after */
+    #tinytable_9wezknln7ulj8vxfb580 td.tinytable_css_8euev2651vqodl55cjbx, #tinytable_9wezknln7ulj8vxfb580 th.tinytable_css_8euev2651vqodl55cjbx {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_9wezknln7ulj8vxfb580 td.tinytable_css_w0nu4n6nk033uopbkiwt, #tinytable_9wezknln7ulj8vxfb580 th.tinytable_css_w0nu4n6nk033uopbkiwt {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_9wezknln7ulj8vxfb580 td.tinytable_css_xd58cnidxfmic7h3mzr9, #tinytable_9wezknln7ulj8vxfb580 th.tinytable_css_xd58cnidxfmic7h3mzr9 { text-align: center }
+    #tinytable_9wezknln7ulj8vxfb580 td.tinytable_css_16tt0kovnwpps5g5sn3w, #tinytable_9wezknln7ulj8vxfb580 th.tinytable_css_16tt0kovnwpps5g5sn3w {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_9wezknln7ulj8vxfb580 td.tinytable_css_9exp0msnp752xllv6ebu, #tinytable_9wezknln7ulj8vxfb580 th.tinytable_css_9exp0msnp752xllv6ebu {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_9wezknln7ulj8vxfb580 td.tinytable_css_6ltaicmn6lfxx6t2fvqe, #tinytable_9wezknln7ulj8vxfb580 th.tinytable_css_6ltaicmn6lfxx6t2fvqe {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_9wezknln7ulj8vxfb580 td.tinytable_css_vbf3su206fl3ksrisg3q, #tinytable_9wezknln7ulj8vxfb580 th.tinytable_css_vbf3su206fl3ksrisg3q { text-align: left }
+    #tinytable_9wezknln7ulj8vxfb580 td.tinytable_css_etrxliacliqlbwtfacz3, #tinytable_9wezknln7ulj8vxfb580 th.tinytable_css_etrxliacliqlbwtfacz3 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
     </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_sb51qi4ym5ncmf2eqigi" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        <thead>
+      <table class="tinytable" id="tinytable_9wezknln7ulj8vxfb580" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
+        <thead>
               <tr>
-                <th scope="col"> </th>
-                <th scope="col">(1)</th>
-                <th scope="col">(2)</th>
-                <th scope="col">(3)</th>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">(1)</th>
+                <th scope="col" data-row="0" data-col="3">(2)</th>
+                <th scope="col" data-row="0" data-col="4">(3)</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td>(Intercept)</td>
-                  <td>90.078</td>
-                  <td>90.570</td>
-                  <td>89.605</td>
+                  <td data-row="1" data-col="1">(Intercept)</td>
+                  <td data-row="1" data-col="2">90.078</td>
+                  <td data-row="1" data-col="3">90.570</td>
+                  <td data-row="1" data-col="4">89.605</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td>(0.649)</td>
-                  <td>(0.684)</td>
-                  <td>(1.291)</td>
+                  <td data-row="2" data-col="1"></td>
+                  <td data-row="2" data-col="2">(0.649)</td>
+                  <td data-row="2" data-col="3">(0.684)</td>
+                  <td data-row="2" data-col="4">(1.291)</td>
                 </tr>
                 <tr>
-                  <td>Order</td>
-                  <td>0.227</td>
-                  <td>0.245</td>
-                  <td>0.258</td>
+                  <td data-row="3" data-col="1">Order</td>
+                  <td data-row="3" data-col="2">0.227</td>
+                  <td data-row="3" data-col="3">0.245</td>
+                  <td data-row="3" data-col="4">0.258</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td>(0.105)</td>
-                  <td>(0.103)</td>
-                  <td>(0.104)</td>
+                  <td data-row="4" data-col="1"></td>
+                  <td data-row="4" data-col="2">(0.105)</td>
+                  <td data-row="4" data-col="3">(0.103)</td>
+                  <td data-row="4" data-col="4">(0.104)</td>
                 </tr>
                 <tr>
-                  <td>First</td>
-                  <td></td>
-                  <td>-1.136</td>
-                  <td>-0.963</td>
+                  <td data-row="5" data-col="1">First</td>
+                  <td data-row="5" data-col="2"></td>
+                  <td data-row="5" data-col="3">-1.136</td>
+                  <td data-row="5" data-col="4">-0.963</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td></td>
-                  <td>(0.590)</td>
-                  <td>(0.623)</td>
+                  <td data-row="6" data-col="1"></td>
+                  <td data-row="6" data-col="2"></td>
+                  <td data-row="6" data-col="3">(0.590)</td>
+                  <td data-row="6" data-col="4">(0.623)</td>
                 </tr>
                 <tr>
-                  <td>Duration</td>
-                  <td></td>
-                  <td></td>
-                  <td>0.076</td>
+                  <td data-row="7" data-col="1">Duration</td>
+                  <td data-row="7" data-col="2"></td>
+                  <td data-row="7" data-col="3"></td>
+                  <td data-row="7" data-col="4">0.076</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                  <td>(0.086)</td>
+                  <td data-row="8" data-col="1"></td>
+                  <td data-row="8" data-col="2"></td>
+                  <td data-row="8" data-col="3"></td>
+                  <td data-row="8" data-col="4">(0.086)</td>
                 </tr>
                 <tr>
-                  <td>Num.Obs.</td>
-                  <td>60</td>
-                  <td>60</td>
-                  <td>60</td>
+                  <td data-row="9" data-col="1">Num.Obs.</td>
+                  <td data-row="9" data-col="2">60</td>
+                  <td data-row="9" data-col="3">60</td>
+                  <td data-row="9" data-col="4">60</td>
                 </tr>
                 <tr>
-                  <td>R2</td>
-                  <td>0.075</td>
-                  <td>0.132</td>
-                  <td>0.144</td>
+                  <td data-row="10" data-col="1">R2</td>
+                  <td data-row="10" data-col="2">0.075</td>
+                  <td data-row="10" data-col="3">0.132</td>
+                  <td data-row="10" data-col="4">0.144</td>
                 </tr>
                 <tr>
-                  <td>R2 Adj.</td>
-                  <td>0.059</td>
-                  <td>0.101</td>
-                  <td>0.098</td>
+                  <td data-row="11" data-col="1">R2 Adj.</td>
+                  <td data-row="11" data-col="2">0.059</td>
+                  <td data-row="11" data-col="3">0.101</td>
+                  <td data-row="11" data-col="4">0.098</td>
                 </tr>
         </tbody>
       </table>
@@ -1357,168 +1093,124 @@
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="fu">modelsummary</span>(<span class="fu">list</span>(<span class="st">"Model 1"</span> <span class="ot">=</span> fit1, <span class="st">"Model 2"</span> <span class="ot">=</span> fit2, <span class="st">"Model 3"</span> <span class="ot">=</span> fit3),</span>
 <span id="cb12-2"><a aria-label="2"></a>             <span class="at">gof_map =</span> <span class="fu">c</span>(<span class="st">"nobs"</span>, <span class="st">"r.squared"</span>, <span class="st">"adj.r.squared"</span>))</span></code></pre></div><button title="コピーする" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<!-- preamble start -->
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
 
     <script>
-
-      function styleCell_pprp6li0gmr5hscndn1g(i, j, css_id) {
-          var table = document.getElementById("tinytable_pprp6li0gmr5hscndn1g");
-          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
-          if (cell) {
-              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
-              cell.classList.add(css_id);
-          } else {
-              console.warn(`Cell at (${i}, ${j}) not found.`);
-          }
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_pprp6li0gmr5hscndn1g');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_pprp6li0gmr5hscndn1g(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_pprp6li0gmr5hscndn1g");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
+      // Create table-specific functions using external factory
+      const tableFns_vf4ukcxlx43v97evdf4e = TinyTable.createTableFunctions("tinytable_vf4ukcxlx43v97evdf4e");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: 8, j: 0 },  ], css_id: 'tinytable_css_tk0ybc692crsg1rlpqrt',}, 
-          { positions: [ { i: 0, j: 1 }, { i: 0, j: 3 }, { i: 0, j: 2 },  ], css_id: 'tinytable_css_mwdfykwh70x1kvgaumuf',}, 
-          { positions: [ { i: 1, j: 1 }, { i: 2, j: 1 }, { i: 5, j: 1 }, { i: 6, j: 1 }, { i: 3, j: 1 }, { i: 4, j: 1 }, { i: 9, j: 1 }, { i: 10, j: 1 }, { i: 7, j: 1 }, { i: 9, j: 2 }, { i: 1, j: 2 }, { i: 2, j: 2 }, { i: 3, j: 2 }, { i: 4, j: 2 }, { i: 5, j: 2 }, { i: 6, j: 2 }, { i: 7, j: 2 }, { i: 9, j: 3 }, { i: 10, j: 3 }, { i: 10, j: 2 }, { i: 3, j: 3 }, { i: 4, j: 3 }, { i: 1, j: 3 }, { i: 2, j: 3 }, { i: 7, j: 3 }, { i: 5, j: 3 }, { i: 6, j: 3 },  ], css_id: 'tinytable_css_iyhg80v9wuopg7syk2ph',}, 
-          { positions: [ { i: 11, j: 2 }, { i: 11, j: 1 }, { i: 11, j: 3 },  ], css_id: 'tinytable_css_bc9snurqjh1i7t0aqgks',}, 
-          { positions: [ { i: 8, j: 3 }, { i: 8, j: 2 }, { i: 8, j: 1 },  ], css_id: 'tinytable_css_8afrzfvdmpvrrsia1c8x',}, 
-          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_5iwl5cll6tergwkf06bb',}, 
-          { positions: [ { i: 1, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 4, j: 0 }, { i: 5, j: 0 }, { i: 6, j: 0 }, { i: 7, j: 0 }, { i: 9, j: 0 }, { i: 10, j: 0 },  ], css_id: 'tinytable_css_30kq18bc7f0fvepmn237',}, 
-          { positions: [ { i: 11, j: 0 },  ], css_id: 'tinytable_css_2qypvc9b3qenb11pq49c',}, 
+          { positions: [ { i: '11', j: 2 }, { i: '11', j: 3 }, { i: '11', j: 4 } ], css_id: 'tinytable_css_46bx8jx2bub0wnad0o32',}, 
+          { positions: [ { i: '8', j: 2 }, { i: '8', j: 3 }, { i: '8', j: 4 } ], css_id: 'tinytable_css_lsjsg3e8m5nuwjlcy8v2',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '9', j: 3 }, { i: '10', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '9', j: 4 }, { i: '10', j: 4 } ], css_id: 'tinytable_css_x7pqx6bz8kgo6l8d8s2x',}, 
+          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_loa1jhiptrvarjgln8jr',}, 
+          { positions: [ { i: '11', j: 1 } ], css_id: 'tinytable_css_7p5rngg3yjca8k8ukm4r',}, 
+          { positions: [ { i: '8', j: 1 } ], css_id: 'tinytable_css_t02h4i2zgstsii9onawn',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 } ], css_id: 'tinytable_css_5hylsy9vctwmixvpx0iv',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_kv11ttanuls3be4mxdfk',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  styleCell_pprp6li0gmr5hscndn1g(cell.i, cell.j, group.css_id);
+                  tableFns_vf4ukcxlx43v97evdf4e.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script>
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
-      /* tinytable css entries after */
-      .table td.tinytable_css_tk0ybc692crsg1rlpqrt, .table th.tinytable_css_tk0ybc692crsg1rlpqrt { text-align: left; border-bottom: solid black 0.05em; }
-      .table td.tinytable_css_mwdfykwh70x1kvgaumuf, .table th.tinytable_css_mwdfykwh70x1kvgaumuf { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
-      .table td.tinytable_css_iyhg80v9wuopg7syk2ph, .table th.tinytable_css_iyhg80v9wuopg7syk2ph { text-align: center; }
-      .table td.tinytable_css_bc9snurqjh1i7t0aqgks, .table th.tinytable_css_bc9snurqjh1i7t0aqgks { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_8afrzfvdmpvrrsia1c8x, .table th.tinytable_css_8afrzfvdmpvrrsia1c8x { text-align: center; border-bottom: solid black 0.05em; }
-      .table td.tinytable_css_5iwl5cll6tergwkf06bb, .table th.tinytable_css_5iwl5cll6tergwkf06bb { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
-      .table td.tinytable_css_30kq18bc7f0fvepmn237, .table th.tinytable_css_30kq18bc7f0fvepmn237 { text-align: left; }
-      .table td.tinytable_css_2qypvc9b3qenb11pq49c, .table th.tinytable_css_2qypvc9b3qenb11pq49c { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
+    /* tinytable css entries after */
+    #tinytable_vf4ukcxlx43v97evdf4e td.tinytable_css_46bx8jx2bub0wnad0o32, #tinytable_vf4ukcxlx43v97evdf4e th.tinytable_css_46bx8jx2bub0wnad0o32 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_vf4ukcxlx43v97evdf4e td.tinytable_css_lsjsg3e8m5nuwjlcy8v2, #tinytable_vf4ukcxlx43v97evdf4e th.tinytable_css_lsjsg3e8m5nuwjlcy8v2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_vf4ukcxlx43v97evdf4e td.tinytable_css_x7pqx6bz8kgo6l8d8s2x, #tinytable_vf4ukcxlx43v97evdf4e th.tinytable_css_x7pqx6bz8kgo6l8d8s2x { text-align: center }
+    #tinytable_vf4ukcxlx43v97evdf4e td.tinytable_css_loa1jhiptrvarjgln8jr, #tinytable_vf4ukcxlx43v97evdf4e th.tinytable_css_loa1jhiptrvarjgln8jr {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_vf4ukcxlx43v97evdf4e td.tinytable_css_7p5rngg3yjca8k8ukm4r, #tinytable_vf4ukcxlx43v97evdf4e th.tinytable_css_7p5rngg3yjca8k8ukm4r {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_vf4ukcxlx43v97evdf4e td.tinytable_css_t02h4i2zgstsii9onawn, #tinytable_vf4ukcxlx43v97evdf4e th.tinytable_css_t02h4i2zgstsii9onawn {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_vf4ukcxlx43v97evdf4e td.tinytable_css_5hylsy9vctwmixvpx0iv, #tinytable_vf4ukcxlx43v97evdf4e th.tinytable_css_5hylsy9vctwmixvpx0iv { text-align: left }
+    #tinytable_vf4ukcxlx43v97evdf4e td.tinytable_css_kv11ttanuls3be4mxdfk, #tinytable_vf4ukcxlx43v97evdf4e th.tinytable_css_kv11ttanuls3be4mxdfk {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
     </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_pprp6li0gmr5hscndn1g" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        <thead>
+      <table class="tinytable" id="tinytable_vf4ukcxlx43v97evdf4e" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
+        <thead>
               <tr>
-                <th scope="col"> </th>
-                <th scope="col">Model 1</th>
-                <th scope="col">Model 2</th>
-                <th scope="col">Model 3</th>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">Model 1</th>
+                <th scope="col" data-row="0" data-col="3">Model 2</th>
+                <th scope="col" data-row="0" data-col="4">Model 3</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td>(Intercept)</td>
-                  <td>90.078</td>
-                  <td>90.570</td>
-                  <td>89.605</td>
+                  <td data-row="1" data-col="1">(Intercept)</td>
+                  <td data-row="1" data-col="2">90.078</td>
+                  <td data-row="1" data-col="3">90.570</td>
+                  <td data-row="1" data-col="4">89.605</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td>(0.649)</td>
-                  <td>(0.684)</td>
-                  <td>(1.291)</td>
+                  <td data-row="2" data-col="1"></td>
+                  <td data-row="2" data-col="2">(0.649)</td>
+                  <td data-row="2" data-col="3">(0.684)</td>
+                  <td data-row="2" data-col="4">(1.291)</td>
                 </tr>
                 <tr>
-                  <td>Order</td>
-                  <td>0.227</td>
-                  <td>0.245</td>
-                  <td>0.258</td>
+                  <td data-row="3" data-col="1">Order</td>
+                  <td data-row="3" data-col="2">0.227</td>
+                  <td data-row="3" data-col="3">0.245</td>
+                  <td data-row="3" data-col="4">0.258</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td>(0.105)</td>
-                  <td>(0.103)</td>
-                  <td>(0.104)</td>
+                  <td data-row="4" data-col="1"></td>
+                  <td data-row="4" data-col="2">(0.105)</td>
+                  <td data-row="4" data-col="3">(0.103)</td>
+                  <td data-row="4" data-col="4">(0.104)</td>
                 </tr>
                 <tr>
-                  <td>First</td>
-                  <td></td>
-                  <td>-1.136</td>
-                  <td>-0.963</td>
+                  <td data-row="5" data-col="1">First</td>
+                  <td data-row="5" data-col="2"></td>
+                  <td data-row="5" data-col="3">-1.136</td>
+                  <td data-row="5" data-col="4">-0.963</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td></td>
-                  <td>(0.590)</td>
-                  <td>(0.623)</td>
+                  <td data-row="6" data-col="1"></td>
+                  <td data-row="6" data-col="2"></td>
+                  <td data-row="6" data-col="3">(0.590)</td>
+                  <td data-row="6" data-col="4">(0.623)</td>
                 </tr>
                 <tr>
-                  <td>Duration</td>
-                  <td></td>
-                  <td></td>
-                  <td>0.076</td>
+                  <td data-row="7" data-col="1">Duration</td>
+                  <td data-row="7" data-col="2"></td>
+                  <td data-row="7" data-col="3"></td>
+                  <td data-row="7" data-col="4">0.076</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                  <td>(0.086)</td>
+                  <td data-row="8" data-col="1"></td>
+                  <td data-row="8" data-col="2"></td>
+                  <td data-row="8" data-col="3"></td>
+                  <td data-row="8" data-col="4">(0.086)</td>
                 </tr>
                 <tr>
-                  <td>Num.Obs.</td>
-                  <td>60</td>
-                  <td>60</td>
-                  <td>60</td>
+                  <td data-row="9" data-col="1">Num.Obs.</td>
+                  <td data-row="9" data-col="2">60</td>
+                  <td data-row="9" data-col="3">60</td>
+                  <td data-row="9" data-col="4">60</td>
                 </tr>
                 <tr>
-                  <td>R2</td>
-                  <td>0.075</td>
-                  <td>0.132</td>
-                  <td>0.144</td>
+                  <td data-row="10" data-col="1">R2</td>
+                  <td data-row="10" data-col="2">0.075</td>
+                  <td data-row="10" data-col="3">0.132</td>
+                  <td data-row="10" data-col="4">0.144</td>
                 </tr>
                 <tr>
-                  <td>R2 Adj.</td>
-                  <td>0.059</td>
-                  <td>0.101</td>
-                  <td>0.098</td>
+                  <td data-row="11" data-col="1">R2 Adj.</td>
+                  <td data-row="11" data-col="2">0.059</td>
+                  <td data-row="11" data-col="3">0.101</td>
+                  <td data-row="11" data-col="4">0.098</td>
                 </tr>
         </tbody>
       </table>
@@ -1541,168 +1233,124 @@
 <span id="cb13-5"><a aria-label="5"></a>                             <span class="st">"Duration"</span>    <span class="ot">=</span> <span class="st">"結成からの経過年数"</span>),</span>
 <span id="cb13-6"><a aria-label="6"></a>             <span class="at">gof_map     =</span> <span class="fu">c</span>(<span class="st">"nobs"</span>, <span class="st">"r.squared"</span>, <span class="st">"adj.r.squared"</span>))</span></code></pre></div><button title="コピーする" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<!-- preamble start -->
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
 
     <script>
-
-      function styleCell_8o69tl8oeydrqt4kx9nd(i, j, css_id) {
-          var table = document.getElementById("tinytable_8o69tl8oeydrqt4kx9nd");
-          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
-          if (cell) {
-              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
-              cell.classList.add(css_id);
-          } else {
-              console.warn(`Cell at (${i}, ${j}) not found.`);
-          }
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_8o69tl8oeydrqt4kx9nd');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_8o69tl8oeydrqt4kx9nd(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_8o69tl8oeydrqt4kx9nd");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
+      // Create table-specific functions using external factory
+      const tableFns_8n8wcfob93fqbbu77bwr = TinyTable.createTableFunctions("tinytable_8n8wcfob93fqbbu77bwr");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: 0, j: 1 }, { i: 0, j: 3 }, { i: 0, j: 2 },  ], css_id: 'tinytable_css_vyej7uledxdmf2tyqlea',}, 
-          { positions: [ { i: 8, j: 3 }, { i: 8, j: 2 }, { i: 8, j: 1 },  ], css_id: 'tinytable_css_vd5quk0x5mtd8nuur1z6',}, 
-          { positions: [ { i: 1, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 4, j: 0 }, { i: 5, j: 0 }, { i: 6, j: 0 }, { i: 7, j: 0 }, { i: 9, j: 0 }, { i: 10, j: 0 },  ], css_id: 'tinytable_css_t665o0quaaxw8oo78fdi',}, 
-          { positions: [ { i: 11, j: 0 },  ], css_id: 'tinytable_css_qnel8ykixfri7vhmyua5',}, 
-          { positions: [ { i: 8, j: 0 },  ], css_id: 'tinytable_css_obg3hi69ddxbt1562le3',}, 
-          { positions: [ { i: 11, j: 2 }, { i: 11, j: 1 }, { i: 11, j: 3 },  ], css_id: 'tinytable_css_b7mbr4gi24gi0hboupni',}, 
-          { positions: [ { i: 1, j: 1 }, { i: 2, j: 1 }, { i: 5, j: 1 }, { i: 6, j: 1 }, { i: 3, j: 1 }, { i: 4, j: 1 }, { i: 9, j: 1 }, { i: 10, j: 1 }, { i: 7, j: 1 }, { i: 9, j: 2 }, { i: 1, j: 2 }, { i: 2, j: 2 }, { i: 3, j: 2 }, { i: 4, j: 2 }, { i: 5, j: 2 }, { i: 6, j: 2 }, { i: 7, j: 2 }, { i: 9, j: 3 }, { i: 10, j: 3 }, { i: 10, j: 2 }, { i: 3, j: 3 }, { i: 4, j: 3 }, { i: 1, j: 3 }, { i: 2, j: 3 }, { i: 7, j: 3 }, { i: 5, j: 3 }, { i: 6, j: 3 },  ], css_id: 'tinytable_css_8h3a9i53yf02ljw38hkg',}, 
-          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_5v6omewm7c5vs8ls0xzw',}, 
+          { positions: [ { i: '11', j: 2 }, { i: '11', j: 3 }, { i: '11', j: 4 } ], css_id: 'tinytable_css_p7zt325d7hq4jzawp9zv',}, 
+          { positions: [ { i: '8', j: 2 }, { i: '8', j: 3 }, { i: '8', j: 4 } ], css_id: 'tinytable_css_7886sioc3h6vdsitbq3r',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '9', j: 3 }, { i: '10', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '9', j: 4 }, { i: '10', j: 4 } ], css_id: 'tinytable_css_qtgal25s4jqmnyt9kwyc',}, 
+          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_k2acxu6bnt72o7upmdtb',}, 
+          { positions: [ { i: '11', j: 1 } ], css_id: 'tinytable_css_3syz08znaotfs13w88d2',}, 
+          { positions: [ { i: '8', j: 1 } ], css_id: 'tinytable_css_q582d15spy3p791hvpcm',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 } ], css_id: 'tinytable_css_jopozj9mx1erfimb0han',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_u1jb7806nu20qdasek1j',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  styleCell_8o69tl8oeydrqt4kx9nd(cell.i, cell.j, group.css_id);
+                  tableFns_8n8wcfob93fqbbu77bwr.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script>
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
-      /* tinytable css entries after */
-      .table td.tinytable_css_vyej7uledxdmf2tyqlea, .table th.tinytable_css_vyej7uledxdmf2tyqlea { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
-      .table td.tinytable_css_vd5quk0x5mtd8nuur1z6, .table th.tinytable_css_vd5quk0x5mtd8nuur1z6 { text-align: center; border-bottom: solid black 0.05em; }
-      .table td.tinytable_css_t665o0quaaxw8oo78fdi, .table th.tinytable_css_t665o0quaaxw8oo78fdi { text-align: left; }
-      .table td.tinytable_css_qnel8ykixfri7vhmyua5, .table th.tinytable_css_qnel8ykixfri7vhmyua5 { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_obg3hi69ddxbt1562le3, .table th.tinytable_css_obg3hi69ddxbt1562le3 { text-align: left; border-bottom: solid black 0.05em; }
-      .table td.tinytable_css_b7mbr4gi24gi0hboupni, .table th.tinytable_css_b7mbr4gi24gi0hboupni { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_8h3a9i53yf02ljw38hkg, .table th.tinytable_css_8h3a9i53yf02ljw38hkg { text-align: center; }
-      .table td.tinytable_css_5v6omewm7c5vs8ls0xzw, .table th.tinytable_css_5v6omewm7c5vs8ls0xzw { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+    /* tinytable css entries after */
+    #tinytable_8n8wcfob93fqbbu77bwr td.tinytable_css_p7zt325d7hq4jzawp9zv, #tinytable_8n8wcfob93fqbbu77bwr th.tinytable_css_p7zt325d7hq4jzawp9zv {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_8n8wcfob93fqbbu77bwr td.tinytable_css_7886sioc3h6vdsitbq3r, #tinytable_8n8wcfob93fqbbu77bwr th.tinytable_css_7886sioc3h6vdsitbq3r {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_8n8wcfob93fqbbu77bwr td.tinytable_css_qtgal25s4jqmnyt9kwyc, #tinytable_8n8wcfob93fqbbu77bwr th.tinytable_css_qtgal25s4jqmnyt9kwyc { text-align: center }
+    #tinytable_8n8wcfob93fqbbu77bwr td.tinytable_css_k2acxu6bnt72o7upmdtb, #tinytable_8n8wcfob93fqbbu77bwr th.tinytable_css_k2acxu6bnt72o7upmdtb {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_8n8wcfob93fqbbu77bwr td.tinytable_css_3syz08znaotfs13w88d2, #tinytable_8n8wcfob93fqbbu77bwr th.tinytable_css_3syz08znaotfs13w88d2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_8n8wcfob93fqbbu77bwr td.tinytable_css_q582d15spy3p791hvpcm, #tinytable_8n8wcfob93fqbbu77bwr th.tinytable_css_q582d15spy3p791hvpcm {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_8n8wcfob93fqbbu77bwr td.tinytable_css_jopozj9mx1erfimb0han, #tinytable_8n8wcfob93fqbbu77bwr th.tinytable_css_jopozj9mx1erfimb0han { text-align: left }
+    #tinytable_8n8wcfob93fqbbu77bwr td.tinytable_css_u1jb7806nu20qdasek1j, #tinytable_8n8wcfob93fqbbu77bwr th.tinytable_css_u1jb7806nu20qdasek1j {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
     </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_8o69tl8oeydrqt4kx9nd" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        <thead>
+      <table class="tinytable" id="tinytable_8n8wcfob93fqbbu77bwr" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
+        <thead>
               <tr>
-                <th scope="col"> </th>
-                <th scope="col">(1)</th>
-                <th scope="col">(2)</th>
-                <th scope="col">(3)</th>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">(1)</th>
+                <th scope="col" data-row="0" data-col="3">(2)</th>
+                <th scope="col" data-row="0" data-col="4">(3)</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td>切片</td>
-                  <td>90.078</td>
-                  <td>90.570</td>
-                  <td>89.605</td>
+                  <td data-row="1" data-col="1">切片</td>
+                  <td data-row="1" data-col="2">90.078</td>
+                  <td data-row="1" data-col="3">90.570</td>
+                  <td data-row="1" data-col="4">89.605</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td>(0.649)</td>
-                  <td>(0.684)</td>
-                  <td>(1.291)</td>
+                  <td data-row="2" data-col="1"></td>
+                  <td data-row="2" data-col="2">(0.649)</td>
+                  <td data-row="2" data-col="3">(0.684)</td>
+                  <td data-row="2" data-col="4">(1.291)</td>
                 </tr>
                 <tr>
-                  <td>出場順番</td>
-                  <td>0.227</td>
-                  <td>0.245</td>
-                  <td>0.258</td>
+                  <td data-row="3" data-col="1">出場順番</td>
+                  <td data-row="3" data-col="2">0.227</td>
+                  <td data-row="3" data-col="3">0.245</td>
+                  <td data-row="3" data-col="4">0.258</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td>(0.105)</td>
-                  <td>(0.103)</td>
-                  <td>(0.104)</td>
+                  <td data-row="4" data-col="1"></td>
+                  <td data-row="4" data-col="2">(0.105)</td>
+                  <td data-row="4" data-col="3">(0.103)</td>
+                  <td data-row="4" data-col="4">(0.104)</td>
                 </tr>
                 <tr>
-                  <td>初出場ダミー</td>
-                  <td></td>
-                  <td>-1.136</td>
-                  <td>-0.963</td>
+                  <td data-row="5" data-col="1">初出場ダミー</td>
+                  <td data-row="5" data-col="2"></td>
+                  <td data-row="5" data-col="3">-1.136</td>
+                  <td data-row="5" data-col="4">-0.963</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td></td>
-                  <td>(0.590)</td>
-                  <td>(0.623)</td>
+                  <td data-row="6" data-col="1"></td>
+                  <td data-row="6" data-col="2"></td>
+                  <td data-row="6" data-col="3">(0.590)</td>
+                  <td data-row="6" data-col="4">(0.623)</td>
                 </tr>
                 <tr>
-                  <td>結成からの経過年数</td>
-                  <td></td>
-                  <td></td>
-                  <td>0.076</td>
+                  <td data-row="7" data-col="1">結成からの経過年数</td>
+                  <td data-row="7" data-col="2"></td>
+                  <td data-row="7" data-col="3"></td>
+                  <td data-row="7" data-col="4">0.076</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                  <td>(0.086)</td>
+                  <td data-row="8" data-col="1"></td>
+                  <td data-row="8" data-col="2"></td>
+                  <td data-row="8" data-col="3"></td>
+                  <td data-row="8" data-col="4">(0.086)</td>
                 </tr>
                 <tr>
-                  <td>Num.Obs.</td>
-                  <td>60</td>
-                  <td>60</td>
-                  <td>60</td>
+                  <td data-row="9" data-col="1">Num.Obs.</td>
+                  <td data-row="9" data-col="2">60</td>
+                  <td data-row="9" data-col="3">60</td>
+                  <td data-row="9" data-col="4">60</td>
                 </tr>
                 <tr>
-                  <td>R2</td>
-                  <td>0.075</td>
-                  <td>0.132</td>
-                  <td>0.144</td>
+                  <td data-row="10" data-col="1">R2</td>
+                  <td data-row="10" data-col="2">0.075</td>
+                  <td data-row="10" data-col="3">0.132</td>
+                  <td data-row="10" data-col="4">0.144</td>
                 </tr>
                 <tr>
-                  <td>R2 Adj.</td>
-                  <td>0.059</td>
-                  <td>0.101</td>
-                  <td>0.098</td>
+                  <td data-row="11" data-col="1">R2 Adj.</td>
+                  <td data-row="11" data-col="2">0.059</td>
+                  <td data-row="11" data-col="3">0.101</td>
+                  <td data-row="11" data-col="4">0.098</td>
                 </tr>
         </tbody>
       </table>
@@ -1824,19 +1472,19 @@
 <div class="cell-output cell-output-stdout">
 <pre><code>
  First Estimate Std. Error   z Pr(&gt;|z|)   S 2.5 % 97.5 %
-     0     91.8      0.436 211   &lt;0.001 Inf    91   92.7
-     1     90.9      0.421 216   &lt;0.001 Inf    90   91.7
+     0       92      0.434 212   &lt;0.001 Inf  91.1   92.8
+     1       91      0.432 211   &lt;0.001 Inf  90.2   91.9
 
-Type:  response </code></pre>
+Type: response</code></pre>
 </div>
 </div>
 <ul>
 <li><code>Estimate</code>列が予測値、<code>2.5%</code>と<code>97.5%</code>列が95%信頼区間の下限と上限</li>
-<li><code>First</code>以外の変数は平均値に固定される。</li>
+<li><code>First</code>以外の変数は既定値（平均値を四捨五入した値<sup>1</sup>）に固定される。</li>
 </ul>
-</section>
-<section id="平均値以外に固定する方法" class="slide level2">
-<h2>平均値以外に固定する方法</h2>
+<aside><ol class="aside-footnotes"><li id="fn2"><p><code>Duration</code>と<code>Order</code>の平均値はそれぞれ10.6と5.5だから四捨五入すると11と6になる。</p></li></ol></aside></section>
+<section id="任意の値に固定する方法" class="slide level2">
+<h2>任意の値に固定する方法</h2>
 <ul>
 <li><strong>例）</strong>初出場ダミー（<code>First</code>）の値が0の場合と1の場合の、<code>Score_Mean</code>の予測値を計算し、<code>fit3_pred2</code>という名のオブジェクトとして格納
 <ul>
@@ -1856,7 +1504,7 @@ Type:  response </code></pre>
      0     5        5     91.3      0.725 126   &lt;0.001 Inf  89.9   92.7
      1     5        5     90.3      0.572 158   &lt;0.001 Inf  89.2   91.4
 
-Type:  response </code></pre>
+Type: response</code></pre>
 </div>
 </div>
 </section>
@@ -1873,9 +1521,9 @@ Type:  response </code></pre>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="fu">print</span>(fit3_pred2, <span class="at">style =</span> <span class="st">"data.frame"</span>)</span></code></pre></div><button title="コピーする" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  rowid estimate std.error statistic p.value s.value conf.low conf.high First Order Duration Score_Mean
-1     1 91.27377 0.7253367  125.8364       0     Inf 89.85214  92.69541     0     5        5   89.42857
-2     2 90.31063 0.5723738  157.7826       0     Inf 89.18880  91.43246     1     5        5   89.42857</code></pre>
+<pre><code>  rowid estimate std.error statistic p.value s.value conf.low conf.high First Order Duration  df
+1     1 91.27377 0.7253367  125.8364       0     Inf 89.85214  92.69541     0     5        5 Inf
+2     2 90.31063 0.5723738  157.7826       0     Inf 89.18880  91.43246     1     5        5 Inf</code></pre>
 </div>
 </div>
 <ul>
@@ -1957,18 +1605,18 @@ Type:  response </code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>
  Order Estimate Std. Error   z Pr(&gt;|z|)   S 2.5 % 97.5 %
-     1     89.7      0.637 141   &lt;0.001 Inf  88.5   90.9
-     2     90.0      0.563 160   &lt;0.001 Inf  88.9   91.1
-     3     90.2      0.500 180   &lt;0.001 Inf  89.2   91.2
-     4     90.5      0.453 200   &lt;0.001 Inf  89.6   91.4
-     5     90.7      0.425 213   &lt;0.001 Inf  89.9   91.6
-     6     91.0      0.423 215   &lt;0.001 Inf  90.2   91.8
-     7     91.3      0.445 205   &lt;0.001 Inf  90.4   92.1
-     8     91.5      0.489 187   &lt;0.001 Inf  90.5   92.5
-     9     91.8      0.549 167   &lt;0.001 Inf  90.7   92.8
-    10     92.0      0.621 148   &lt;0.001 Inf  90.8   93.2
+     1     89.7      0.639 140   &lt;0.001 Inf  88.5   91.0
+     2     90.0      0.567 159   &lt;0.001 Inf  88.9   91.1
+     3     90.2      0.505 179   &lt;0.001 Inf  89.3   91.2
+     4     90.5      0.459 197   &lt;0.001 Inf  89.6   91.4
+     5     90.8      0.434 209   &lt;0.001 Inf  89.9   91.6
+     6     91.0      0.432 211   &lt;0.001 Inf  90.2   91.9
+     7     91.3      0.455 200   &lt;0.001 Inf  90.4   92.2
+     8     91.5      0.499 183   &lt;0.001 Inf  90.6   92.5
+     9     91.8      0.560 164   &lt;0.001 Inf  90.7   92.9
+    10     92.1      0.631 146   &lt;0.001 Inf  90.8   93.3
 
-Type:  response </code></pre>
+Type: response</code></pre>
 </div>
 </div>
 </section>
@@ -1998,23 +1646,23 @@ Type:  response </code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>
  Duration Estimate Std. Error   z Pr(&gt;|z|)   S 2.5 % 97.5 %
-        2     90.2      0.762 118   &lt;0.001 Inf  88.7   91.7
-        3     90.3      0.691 131   &lt;0.001 Inf  88.9   91.6
-        4     90.4      0.624 145   &lt;0.001 Inf  89.1   91.6
-        5     90.4      0.563 161   &lt;0.001 Inf  89.3   91.5
-        6     90.5      0.508 178   &lt;0.001 Inf  89.5   91.5
-        7     90.6      0.462 196   &lt;0.001 Inf  89.7   91.5
-        8     90.7      0.430 211   &lt;0.001 Inf  89.8   91.5
-        9     90.7      0.412 220   &lt;0.001 Inf  89.9   91.6
-       10     90.8      0.412 220   &lt;0.001 Inf  90.0   91.6
-       11     90.9      0.430 211   &lt;0.001 Inf  90.1   91.7
-       12     91.0      0.463 197   &lt;0.001 Inf  90.1   91.9
-       13     91.0      0.508 179   &lt;0.001 Inf  90.0   92.0
-       14     91.1      0.563 162   &lt;0.001 Inf  90.0   92.2
-       15     91.2      0.625 146   &lt;0.001 Inf  90.0   92.4
-       16     91.3      0.692 132   &lt;0.001 Inf  89.9   92.6
+        2     90.3      0.755 120   &lt;0.001 Inf  88.9   91.8
+        3     90.4      0.685 132   &lt;0.001 Inf  89.1   91.8
+        4     90.5      0.619 146   &lt;0.001 Inf  89.3   91.7
+        5     90.6      0.557 162   &lt;0.001 Inf  89.5   91.7
+        6     90.6      0.503 180   &lt;0.001 Inf  89.7   91.6
+        7     90.7      0.459 198   &lt;0.001 Inf  89.8   91.6
+        8     90.8      0.428 212   &lt;0.001 Inf  90.0   91.6
+        9     90.9      0.412 221   &lt;0.001 Inf  90.1   91.7
+       10     90.9      0.413 220   &lt;0.001 Inf  90.1   91.8
+       11     91.0      0.432 211   &lt;0.001 Inf  90.2   91.9
+       12     91.1      0.467 195   &lt;0.001 Inf  90.2   92.0
+       13     91.2      0.513 178   &lt;0.001 Inf  90.2   92.2
+       14     91.2      0.568 161   &lt;0.001 Inf  90.1   92.4
+       15     91.3      0.631 145   &lt;0.001 Inf  90.1   92.6
+       16     91.4      0.698 131   &lt;0.001 Inf  90.0   92.8
 
-Type:  response </code></pre>
+Type: response</code></pre>
 </div>
 </div>
 </section>
